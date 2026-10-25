@@ -345,6 +345,12 @@ details[open] summary .chev{transform:rotate(180deg)}
 .song-marks{margin-top:8px}
 .tstatus.warn{background:var(--red-d);color:var(--red);border-color:rgba(224,133,116,.35)}
 .tstatus .tgo{margin-left:8px}
+/* v5: timer safety */
+.timer-btn.dim{opacity:.35}
+.wakeline{font-size:11px;text-align:center;padding:4px 0 0;color:var(--dim)}
+.wakeline:empty{display:none}
+.wakeline.on{color:var(--green)}
+.wakeline.warn{color:var(--red)}
 </style>
 </head>
 <body>
@@ -377,6 +383,7 @@ details[open] summary .chev{transform:rotate(180deg)}
         <span class="sig-pill" id="metroSig">4/4</span>
       </div>
     </div>
+    <div class="wakeline" id="wakeLine"></div>
   </div>
 
   <details open id="todayDetails">
@@ -622,7 +629,7 @@ function lastBpmFor(matchType,matchHead){
   return null;
 }
 var metroInput=document.getElementById("metroInput");
-metroInput.addEventListener("change",function(){bpmManual=true;setBpm(+this.value,true);this.value=metroBpm;});
+metroInput.addEventListener("change",function(){if(bpmLocked()){this.value=metroBpm;flashToast("Pause first","Pause the timer to change the BPM.");return;}bpmManual=true;setBpm(+this.value,true);this.value=metroBpm;});
 metroInput.addEventListener("blur",function(){this.value=metroBpm;});
 document.getElementById("metroPlay").onclick=function(){metroOn?stopMetro():startMetro();};
 
@@ -630,7 +637,7 @@ document.getElementById("metroPlay").onclick=function(){metroOn?stopMetro():star
 var bpmManual=false; // true when YOU changed the BPM by hand since the last start/log
 function holdRepeat(btn,delta){
   var to,iv;
-  function fire(){bpmManual=true;setBpm(metroBpm+delta);}
+  function fire(){if(bpmLocked()){flashToast("Pause first","Pause the timer to change the BPM.");return;}bpmManual=true;setBpm(metroBpm+delta);}
   function start(e){e.preventDefault();fire();to=setTimeout(function(){iv=setInterval(fire,70);},420);}
   function stop(){clearTimeout(to);clearInterval(iv);}
   btn.addEventListener("mousedown",start);btn.addEventListener("touchstart",start,{passive:false});
@@ -645,15 +652,18 @@ document.getElementById("countinToggle").onclick=function(){countInOn=!countInOn
 var timers={};
 function fmt(s){var m=Math.floor(s/60),ss=s%60;return m+":"+(ss<10?"0":"")+ss;}
 function makeTimer(id,total,opt){if(!timers[id])timers[id]={left:total,total:total,run:false,iv:null,sig:(opt&&opt.sig)||"4/4",bpm:(opt&&opt.bpm)||null,onDone:(opt&&opt.onDone)||null,elapsed:0,completed:false,noMetro:!!(opt&&opt.noMetro)};else{if(opt&&opt.sig)timers[id].sig=opt.sig;if(opt&&opt.bpm!=null)timers[id].bpm=opt.bpm;if(opt&&opt.onDone)timers[id].onDone=opt.onDone;if(opt&&opt.noMetro!=null)timers[id].noMetro=opt.noMetro;}return timers[id];}
-function timerHTML(id,total){makeTimer(id,total);var t=timers[id];return '<div class="timer">'+
-  '<button class="timer-btn" data-tadj="'+id+'" data-d="-30">&minus;</button>'+
+function timerHTML(id,total){makeTimer(id,total);var t=timers[id];var noAdj=(id.indexOf("sp-")===0),dim=t.run?" dim":"";return '<div class="timer">'+
+  (noAdj?'':'<button class="timer-btn'+dim+'" data-tadj="'+id+'" data-d="-30">&minus;</button>')+
   '<button class="timer-btn play'+(t.run?' on':'')+'" data-tstart="'+id+'">'+(t.run?'&#10073;&#10073;':'&#9654;')+'</button>'+
   '<span class="timer-val'+(t.run?' running':(t.completed?' done':''))+'" id="tv-'+id+'">'+fmt(t.left)+'</span>'+
-  '<button class="timer-btn" data-tadj="'+id+'" data-d="30">+</button>'+
+  (noAdj?'':'<button class="timer-btn'+dim+'" data-tadj="'+id+'" data-d="30">+</button>')+
   '<button class="timer-btn" data-treset="'+id+'">&#8634;</button></div>';}
 function markReady(id){var sb=document.querySelector('[data-savefor="'+id+'"]');if(sb){sb.classList.add("ready");sb.disabled=false;}}
-function markNotReady(id){var t=timers[id];if(t)t.completed=false;var sb=document.querySelector('[data-savefor="'+id+'"]');if(sb){sb.classList.remove("ready");sb.disabled=true;}}
-function tickTimer(id){var t=timers[id];if(!t)return;t.left--;t.elapsed++;var el=document.getElementById("tv-"+id);if(el)el.textContent=fmt(t.left);if(t.left<=0){clearInterval(t.iv);t.run=false;t.left=0;t.completed=true;if(!t.noMetro)t.bpmAtStop=metroBpm;activeTimerId=(activeTimerId===id)?null:activeTimerId;if(el){el.classList.remove("running");el.classList.add("done");el.textContent="done";}var btn=document.querySelector('[data-tstart="'+id+'"]');if(btn){btn.innerHTML="&#9654;";btn.classList.remove("on");}if(!t.noMetro)stopMetro();markReady(id);if(typeof refreshBandChips==="function")refreshBandChips();if(typeof t.onDone==="function")t.onDone(t);if(metroCtx){click(true);setTimeout(function(){click(true);},150);setTimeout(function(){click(true);},300);}}}
+function markNotReady(id){var t=timers[id];if(t)t.completed=false;var sb=document.querySelector('[data-savefor="'+id+'"]');if(sb){sb.classList.remove("ready");sb.disabled=true;}if(typeof syncPending==="function")syncPending();}
+function tickTimer(id){var t=timers[id];if(!t)return;
+  var now=Date.now(),gap=t.lastTick?(now-t.lastTick):1000;
+  if(t.run&&gap>GAP_PAUSE_MS){t.lastTick=now;pauseTimer(id,"The screen locked or the app was in the background, so the timer paused. Tap play to resume.");return;}
+  var step=Math.max(1,Math.round(gap/1000));t.lastTick=now;t.left-=step;t.elapsed+=step;var el=document.getElementById("tv-"+id);if(el)el.textContent=fmt(t.left);if(t.left<=0){clearInterval(t.iv);t.run=false;t.left=0;t.completed=true;if(!t.noMetro)t.bpmAtStop=metroBpm;activeTimerId=(activeTimerId===id)?null:activeTimerId;if(el){el.classList.remove("running");el.classList.add("done");el.textContent="done";}var btn=document.querySelector('[data-tstart="'+id+'"]');if(btn){btn.innerHTML="&#9654;";btn.classList.remove("on");}if(!t.noMetro)stopMetro();markReady(id);syncPending();setAdjDim(id,false);wakeReleaseIfIdle();if(typeof refreshBandChips==="function")refreshBandChips();if(typeof t.onDone==="function")t.onDone(t);if(metroCtx){click(true);setTimeout(function(){click(true);},150);setTimeout(function(){click(true);},300);}}}
 function timerHumanName(id){
   // Map a timer id back to a human-readable practice name for the reminder.
   if(!id)return "your last session";
@@ -717,19 +727,12 @@ function flashMustLogReminder(pendingId){
 var activeTimerId=null;
 function startTimerById(id){
   var t=timers[id];if(!t)return;var el=document.getElementById("tv-"+id);var btn=document.querySelector('[data-tstart="'+id+'"]');
-  if(t.run){
-    // manual stop BEFORE reaching zero: does NOT count as completed, log stays locked
-    clearInterval(t.iv);t.run=false;if(activeTimerId===id)activeTimerId=null;if(!t.noMetro)t.bpmAtStop=metroBpm;
-    if(btn){btn.innerHTML="&#9654;";btn.classList.remove("on");}
-    if(el)el.classList.remove("running");
-    if(!t.noMetro)stopMetro();
-    if(!t.completed){ markNotReady(id); } // early stop never unlocks the save button
-    return;
-  }
+  if(t.run){ pauseTimer(id); return; }
   // STRICT MUST-LOG RULE: if ANY timer has a completed-but-unlogged session, block starting anything
   var pending=pendingUnloggedTimerId();
   if(pending){ flashMustLogReminder(pending); return; }
   var lockWhy=lockReasonFor(id); if(lockWhy){ flashLockToast(lockWhy); return; }
+  var otherRun=runningTimerId();if(otherRun&&otherRun!==id){flashToast("One timer at a time","Pause "+timerHumanName(otherRun)+" first.");return;}
   if(t.left<=0){t.left=t.total;}
   t.completed=false; markNotReady(id); // starting a fresh run always re-locks the save button
   t.run=true;t.elapsed=t.elapsed||0;if(btn){btn.innerHTML="&#10073;&#10073;";btn.classList.add("on");}if(el){el.classList.add("running");el.classList.remove("done");el.textContent=fmt(t.left);}
@@ -739,18 +742,22 @@ function startTimerById(id){
     if(t.elapsed===0){var tgt=timerTarget(id);if(tgt){if(bpmManual){flashStartToast(metroBpm,"your own BPM (the target was "+tgt.bpm+")");}else{setBpm(tgt.bpm);flashStartToast(tgt.bpm,tgt.why);}}bpmManual=false;}
     if(!metroOn)startMetro();
   }
+  t.lastTick=Date.now();setAdjDim(id,true);wakeAcquire();updateWakeLine();
   t.iv=setInterval(function(){tickTimer(id);},1000);
 }
 document.addEventListener("click",function(e){
   var s=e.target.closest("[data-tstart]");if(s){startTimerById(s.getAttribute("data-tstart"));return;}
-  var a=e.target.closest("[data-tadj]");if(a){var aid=a.getAttribute("data-tadj"),d=+a.getAttribute("data-d"),at=timers[aid];if(!at||at.run)return;var _p1=pendingUnloggedTimerId();if(_p1){flashMustLogReminder(_p1);return;}at.total=Math.max(30,at.total+d);at.left=at.total;at.completed=false;markNotReady(aid);var ael=document.getElementById("tv-"+aid);if(ael){ael.textContent=fmt(at.left);ael.classList.remove("done");}return;}
-  var r=e.target.closest("[data-treset]");if(r){var rid=r.getAttribute("data-treset"),rt=timers[rid];var _p2=pendingUnloggedTimerId();if(_p2){flashMustLogReminder(_p2);return;}clearInterval(rt.iv);rt.run=false;rt.left=rt.total;rt.elapsed=0;rt.completed=false;var rel=document.getElementById("tv-"+rid);if(rel){rel.textContent=fmt(rt.total);rel.classList.remove("running","done");}var rb=document.querySelector('[data-tstart="'+rid+'"]');if(rb){rb.innerHTML="&#9654;";rb.classList.remove("on");}stopMetro();markNotReady(rid);return;}
+  var a=e.target.closest("[data-tadj]");if(a){var aid=a.getAttribute("data-tadj"),d=+a.getAttribute("data-d"),at=timers[aid];if(!at)return;if(at.run){flashToast("Pause first","Pause the timer, then add or remove time.");return;}var _p1=pendingUnloggedTimerId();if(_p1){flashMustLogReminder(_p1);return;}
+    if(at.elapsed>0&&at.left>0&&!at.completed){var nl=Math.max(1,at.left+d),applied=nl-at.left;at.left=nl;at.total=Math.max(30,at.total+applied);}
+    else{at.total=Math.max(30,at.total+d);at.left=at.total;at.elapsed=0;}
+    at.completed=false;markNotReady(aid);var ael=document.getElementById("tv-"+aid);if(ael){ael.textContent=fmt(at.left);ael.classList.remove("done");}return;}
+  var r=e.target.closest("[data-treset]");if(r){var rid=r.getAttribute("data-treset"),rt=timers[rid];var _p2=pendingUnloggedTimerId();if(_p2){flashMustLogReminder(_p2);return;}clearInterval(rt.iv);rt.run=false;rt.left=rt.total;rt.elapsed=0;rt.completed=false;var rel=document.getElementById("tv-"+rid);if(rel){rel.textContent=fmt(rt.total);rel.classList.remove("running","done");}var rb=document.querySelector('[data-tstart="'+rid+'"]');if(rb){rb.innerHTML="&#9654;";rb.classList.remove("on");}stopMetro();markNotReady(rid);setAdjDim(rid,false);wakeReleaseIfIdle();return;}
 });
 
 /* ---------- log ---------- */
 var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 var logFilter="today";
-function pushLog(entry){var d=new Date();var hh=d.getHours(),mm=d.getMinutes();var ap=hh>=12?"pm":"am";var h12=hh%12;if(h12===0)h12=12;entry.ts=d.getTime();entry.dayKey=todayKey();entry.date=d.getDate()+" "+MONTHS[d.getMonth()];entry.time=h12+":"+(mm<10?"0":"")+mm+ap;state.log.unshift(entry);bpmManual=false;state.total=(state.total||0)+1;if(timedSecsToday()>=STREAK_SEC)markPracticedToday();save();renderStreak();if(typeof renderDaily==="function")renderDaily();}
+function pushLog(entry){var d=new Date();var hh=d.getHours(),mm=d.getMinutes();var ap=hh>=12?"pm":"am";var h12=hh%12;if(h12===0)h12=12;entry.ts=d.getTime();entry.dayKey=todayKey();entry.date=d.getDate()+" "+MONTHS[d.getMonth()];entry.time=h12+":"+(mm<10?"0":"")+mm+ap;state.log.unshift(entry);bpmManual=false;state.total=(state.total||0)+1;if(timedSecsToday()>=STREAK_SEC)markPracticedToday();save();renderStreak();if(typeof renderDaily==="function")renderDaily();setTimeout(function(){if(typeof syncPending==="function")syncPending();},0);}
 var TYPE_LABEL={warmup:"Warm-up",chord:"Chord check",pair:"Switch",engine:"Engine",sprint:"Sprint",song:"Song",free:"Free practice",pain:"Pain stop"};
 function isToday(ts){if(!ts)return false;var d=new Date(),s=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();return ts>=s;}
 var openDays={};
@@ -918,8 +925,100 @@ function lockReasonFor(id){
   if(m==="rest")return "Hands rest day: no switch or engine sessions today.";
   if(!st.core.complete)return "Finish the warm-up core first ("+st.core.remaining+" left).";
   if(kid!=="A"&&!st.aMet)return "Finish today's Key A block first ("+st.a.count+"/"+st.t.aN+" sessions).";
+  if(!st.complete&&!onTodaysList(id,st))return "Not on today's list. Free choice opens after the whole list, songs included.";
   return null;
 }
+/* ---------- v5: real-clock timers, auto-pause, wake lock, one timer at a time, saved finished session ---------- */
+var GAP_PAUSE_MS=3500;
+var wakeSentinel=null,wakeState="off",_autoPausedMsg=false,_restoredPending=null;
+function runningTimerId(){var f=null;Object.keys(timers).forEach(function(k){if(timers[k]&&timers[k].run&&!f)f=k;});return f;}
+function anyTimerRunning(){return runningTimerId()!==null;}
+function bpmLocked(){var id=runningTimerId();return !!(id&&timers[id]&&!timers[id].noMetro);}
+function updateWakeLine(){
+  var el=document.getElementById("wakeLine");if(!el)return;
+  if(!anyTimerRunning()){el.className="wakeline";el.textContent="";return;}
+  if(wakeState==="on"){el.className="wakeline on";el.textContent="Screen stays on while timing";}
+  else if(wakeState==="unsupported"){el.className="wakeline warn";el.textContent="This browser can't keep the screen on. Touch the screen now and then, or the timer pauses.";}
+  else if(wakeState==="denied"||wakeState==="lost"){el.className="wakeline warn";el.textContent="The screen may turn off (battery saver?). If it does, the timer pauses.";}
+  else{el.className="wakeline";el.textContent="Keeping the screen on...";}
+}
+function wakeAcquire(){
+  if(wakeSentinel){wakeState="on";updateWakeLine();return;}
+  if(!(navigator.wakeLock&&navigator.wakeLock.request)){wakeState="unsupported";updateWakeLine();return;}
+  wakeState="pending";updateWakeLine();
+  navigator.wakeLock.request("screen").then(function(s){
+    if(!anyTimerRunning()){try{s.release();}catch(e){}wakeState="off";updateWakeLine();return;}
+    wakeSentinel=s;wakeState="on";
+    s.addEventListener("release",function(){wakeSentinel=null;wakeState=anyTimerRunning()?"lost":"off";updateWakeLine();});
+    updateWakeLine();
+  }).catch(function(){wakeState="denied";updateWakeLine();});
+}
+function wakeReleaseIfIdle(){
+  if(anyTimerRunning())return;
+  if(wakeSentinel){var s=wakeSentinel;wakeSentinel=null;try{s.release();}catch(e){}}
+  wakeState="off";updateWakeLine();
+}
+function setAdjDim(id,on){var els=document.querySelectorAll('[data-tadj="'+id+'"]');for(var i=0;i<els.length;i++){els[i].classList.toggle("dim",!!on);}}
+function pauseTimer(id,why){
+  var t=timers[id];if(!t||!t.run)return false;
+  clearInterval(t.iv);t.run=false;if(activeTimerId===id)activeTimerId=null;if(!t.noMetro)t.bpmAtStop=metroBpm;
+  var btn=document.querySelector('[data-tstart="'+id+'"]'),el=document.getElementById("tv-"+id);
+  if(btn){btn.innerHTML="&#9654;";btn.classList.remove("on");}
+  if(el)el.classList.remove("running");
+  if(!t.noMetro)stopMetro();
+  if(!t.completed)markNotReady(id);
+  setAdjDim(id,false);wakeReleaseIfIdle();
+  if(why)flashToast("Timer paused",why);
+  return true;
+}
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){var id=runningTimerId();if(id){pauseTimer(id);_autoPausedMsg=true;}}
+  else if(_autoPausedMsg){_autoPausedMsg=false;flashToast("Timer paused","You left the app or the screen locked. Tap play to resume.");}
+});
+/* a finished but unlogged session survives a reload */
+function syncPending(){
+  try{
+    var id=pendingUnloggedTimerId();
+    if(id){var t=timers[id];localStorage.setItem("gt4pending",JSON.stringify({id:id,total:t.total,bpm:t.bpmAtStop||null,noMetro:!!t.noMetro,dayKey:todayKey()}));}
+    else localStorage.removeItem("gt4pending");
+  }catch(e){}
+}
+function restorePending(){
+  try{
+    var raw=localStorage.getItem("gt4pending");if(!raw)return;
+    var p=JSON.parse(raw);
+    if(!p||!p.id||p.dayKey!==todayKey()){localStorage.removeItem("gt4pending");return;}
+    var t=makeTimer(p.id,p.total,{noMetro:!!p.noMetro});
+    t.total=p.total;t.left=0;t.run=false;t.completed=true;t.bpmAtStop=p.bpm;t.elapsed=p.total;_restoredPending=p.id;
+  }catch(e){}
+}
+/* is this session still on today's list? */
+function parseTid(id){
+  if(id.indexOf("sw-")===0||id.indexOf("sp-")===0){
+    var rest=id.slice(3),d=rest.indexOf("-"),k=rest.slice(0,d),slug=rest.slice(d+1),pn=null;
+    if(state.pairs[k])Object.keys(state.pairs[k]).forEach(function(x){if(x.replace(/[^A-Za-z0-9]/g,"")===slug)pn=x;});
+    return {kind:id.slice(0,2),k:k,pn:pn};
+  }
+  if(id.indexOf("eng-")===0){var p=id.slice(4).split("-");return {kind:"eng",k:p[0],n:+p[1]};}
+  return null;
+}
+function countToday(type,head,minSecs,prefix){
+  return todayLogs().filter(function(e){return e.type===type&&(prefix?(e.head&&e.head.indexOf(head)===0):e.head===head)&&(e.secs||0)>=minSecs;}).length;
+}
+function onTodaysList(id,st){
+  var pt=parseTid(id);if(!pt)return true;
+  if(pt.kind==="sp")return pt.k==="A"&&curDow()===6;
+  if(pt.k==="A")return pt.kind==="sw"&&st.a.count<st.t.aN;
+  if(st.t.maintSec<=0)return false;
+  var tasks=maintTasks();
+  if(pt.kind==="sw"){
+    var need=tasks.filter(function(x){return x.kind==="pair"&&x.k===pt.k&&x.pn===pt.pn;}).length;
+    return need>0&&countToday("pair","Key of "+pt.k+" \u00b7 "+pt.pn,MIN_SEC_MAINT,false)<need;
+  }
+  var need2=tasks.filter(function(x){return x.kind==="eng"&&x.k===pt.k&&x.n===pt.n;}).length;
+  return need2>0&&countToday("engine","Key of "+pt.k+" \u00b7 Eng "+pt.n+" ",MIN_SEC_MAINT,true)<need2;
+}
+
 function flashLockToast(msg){
   var el=document.getElementById("lockMsg");
   if(!el){el=document.createElement("div");el.id="lockMsg";el.className="mustlog-toast";document.body.appendChild(el);}
@@ -1073,6 +1172,14 @@ function renderPlanBox(){
   else{el.className="lockbanner";el.textContent="The plan for the week of "+lab+" is not active today. Defaults are in use; ask for the next plan.";}
 }
 function engineSlots(k){
+  var tk0=todayKey(),pk0=(state.plan&&state.plan.weekOf)||"";
+  if(!state.slotCache||state.slotCache.day!==tk0||state.slotCache.plan!==pk0)state.slotCache={day:tk0,plan:pk0};
+  if(state.slotCache[k])return state.slotCache[k].slice();
+  var out=computeEngineSlots(k);
+  state.slotCache[k]=out.slice();save();
+  return out;
+}
+function computeEngineSlots(k){
   var pl=activePlan(),out=[],i;
   if(pl&&pl.engines&&pl.engines[k]&&pl.engines[k].length)out=pl.engines[k].slice(0,6);
   if(out.length<6){
@@ -2044,17 +2151,19 @@ document.getElementById("importFile").onchange=function(){if(this.files&&this.fi
 function renderAll(){renderStreak();renderWarmup();renderKeys();renderSongs();renderLog();renderWeek();renderToday();renderLocks();renderPlanBox();}
 setSig("4/4");
 setBpm(70);
+restorePending();
 renderAll();
+if(_restoredPending){flashToast("Finished session waiting","Log "+timerHumanName(_restoredPending)+" before starting anything else.");}
 
 document.getElementById("planApply").onclick=function(){
   var r=parsePlan(document.getElementById("planText").value);
   if(r.err){flashToast("Plan not applied",r.err);return;}
-  state.plan=r.plan;save();renderPlanBox();renderDaily();
+  state.plan=r.plan;state.slotCache=null;save();renderPlanBox();renderDaily();
   flashToast("Plan applied","Week of "+r.plan.weekOf+". The Today card now follows it.");
 };
 document.getElementById("planClear").onclick=function(){
   if(!window.confirm("Clear the weekly plan? The card goes back to its defaults."))return;
-  state.plan=null;save();document.getElementById("planText").value="";renderPlanBox();renderDaily();
+  state.plan=null;state.slotCache=null;save();document.getElementById("planText").value="";renderPlanBox();renderDaily();
 };
 try{if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().then(function(ok){window._persist=!!ok;renderToday();}).catch(function(){});}}catch(err){}
 try{if("serviceWorker" in navigator&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register("sw.js").catch(function(){});}}catch(err){}
