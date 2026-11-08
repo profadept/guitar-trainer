@@ -351,6 +351,21 @@ details[open] summary .chev{transform:rotate(180deg)}
 .wakeline:empty{display:none}
 .wakeline.on{color:var(--green)}
 .wakeline.warn{color:var(--red)}
+
+/* v6: next bar, folds, done-locks */
+.nextbar{display:flex;align-items:center;gap:8px;margin-top:8px;padding:7px 9px;border-radius:10px;background:var(--card2);border:1px solid var(--line2);font-size:12px}
+.nextbar .nb-l{color:var(--dim);font-size:10.5px;text-transform:uppercase;letter-spacing:.04em}
+.nextbar .nb-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.nextbar .nb-t b{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nextbar .nb-t small{color:var(--dim);font-size:10.5px;font-family:'JetBrains Mono';white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nextbar .nb-done{color:var(--green);font-weight:600}
+[data-tstart].lockedbtn{opacity:.35;filter:grayscale(1)}
+.tfold>summary{list-style:none;cursor:pointer;margin-bottom:0}
+.tfold>summary::-webkit-details-marker{display:none}
+.tfold>summary b::before{content:"\25B8 ";color:var(--dim)}
+.tfold[open]>summary{margin-bottom:6px}
+.tfold[open]>summary b::before{content:"\25BE "}
+.tblock.done .tblock-h b{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -384,6 +399,7 @@ details[open] summary .chev{transform:rotate(180deg)}
       </div>
     </div>
     <div class="wakeline" id="wakeLine"></div>
+    <div id="nextBar" class="nextbar"></div>
   </div>
 
   <details open id="todayDetails">
@@ -397,6 +413,7 @@ details[open] summary .chev{transform:rotate(180deg)}
       <div id="planStatus" class="lockbanner"></div>
       <textarea id="planText" spellcheck="false" placeholder="Paste this week's plan block here, then tap Apply plan"></textarea>
       <div class="formbtns"><button class="savebtn2" id="planApply">Apply plan</button><button class="cancelbtn" id="planClear">Clear plan</button></div>
+      <div class="formbtns" style="margin-top:6px"><button class="savebtn2" id="planLoad">Load plan file</button><input type="file" id="planFile" accept=".json,.txt,application/json,text/plain" hidden></div>
       <div class="minnote">Your tutor sends a plan block every Sunday. It sets the engine picks, the starting BPMs and the songs for each day. No plan, no problem: the card uses its defaults.</div>
     </div>
   </details>
@@ -663,7 +680,7 @@ function markNotReady(id){var t=timers[id];if(t)t.completed=false;var sb=documen
 function tickTimer(id){var t=timers[id];if(!t)return;
   var now=Date.now(),gap=t.lastTick?(now-t.lastTick):1000;
   if(t.run&&gap>GAP_PAUSE_MS){t.lastTick=now;pauseTimer(id,"The screen locked or the app was in the background, so the timer paused. Tap play to resume.");return;}
-  var step=Math.max(1,Math.round(gap/1000));t.lastTick=now;t.left-=step;t.elapsed+=step;var el=document.getElementById("tv-"+id);if(el)el.textContent=fmt(t.left);if(t.left<=0){clearInterval(t.iv);t.run=false;t.left=0;t.completed=true;if(!t.noMetro)t.bpmAtStop=metroBpm;activeTimerId=(activeTimerId===id)?null:activeTimerId;if(el){el.classList.remove("running");el.classList.add("done");el.textContent="done";}var btn=document.querySelector('[data-tstart="'+id+'"]');if(btn){btn.innerHTML="&#9654;";btn.classList.remove("on");}if(!t.noMetro)stopMetro();markReady(id);syncPending();setAdjDim(id,false);wakeReleaseIfIdle();if(typeof refreshBandChips==="function")refreshBandChips();if(typeof t.onDone==="function")t.onDone(t);if(metroCtx){click(true);setTimeout(function(){click(true);},150);setTimeout(function(){click(true);},300);}}}
+  var step=Math.max(1,Math.round(gap/1000));t.lastTick=now;t.left-=step;t.elapsed+=step;var el=document.getElementById("tv-"+id);if(el)el.textContent=fmt(t.left);if(t.left<=0){clearInterval(t.iv);t.run=false;t.left=0;t.completed=true;try{if(navigator.vibrate)navigator.vibrate([250,120,250]);}catch(e0){}if(!t.noMetro)t.bpmAtStop=metroBpm;activeTimerId=(activeTimerId===id)?null:activeTimerId;if(el){el.classList.remove("running");el.classList.add("done");el.textContent="done";}var btn=document.querySelector('[data-tstart="'+id+'"]');if(btn){btn.innerHTML="&#9654;";btn.classList.remove("on");}if(!t.noMetro)stopMetro();markReady(id);syncPending();setAdjDim(id,false);wakeReleaseIfIdle();if(typeof refreshBandChips==="function")refreshBandChips();if(typeof t.onDone==="function")t.onDone(t);if(metroCtx){click(true);setTimeout(function(){click(true);},150);setTimeout(function(){click(true);},300);}}}
 function timerHumanName(id){
   // Map a timer id back to a human-readable practice name for the reminder.
   if(!id)return "your last session";
@@ -837,7 +854,7 @@ function renderWarmup(){
     makeTimer(id,w.sec,{sig:"4/4"});
     if(wuMark[i]===undefined)wuMark[i]=null;var mk=wuMark[i];
     var lastW=lastBpmFor("warmup",w.name);
-    h+='<div class="drill"><div class="drill-top">'+
+    h+='<div class="drill" id="drill-wu'+i+'"><div class="drill-top">'+
       '<div><div class="drill-name">'+w.name+'</div><div class="drill-desc">'+w.desc+'</div></div>'+
       timerHTML(id,w.sec)+'</div>'+
       '<div class="lastbox">'+(lastW?"Last session: <b>"+lastW+" BPM</b>":"No sessions logged yet")+'</div>'+
@@ -845,7 +862,7 @@ function renderWarmup(){
       '<div style="text-align:right;margin-top:8px"><button class="savebtn" data-savefor="'+id+'" data-wusave="'+i+'"'+((mk&&timers[id]&&timers[id].completed)?"":" disabled")+'>Log</button></div></div>';
   });
   if(st.core.sqReq||st.complete)h+=squeezeCardHTML();
-  c.innerHTML=head+h;refreshBandChips();
+  c.innerHTML=head+h;refreshBandChips();refreshStartButtons();
 }
 document.getElementById("warmup").addEventListener("click",function(e){
   var t;
@@ -916,6 +933,8 @@ function lockReasonFor(id){
     if(id==="sq"&&!st.core.sqReq)return "Skipped on a Hands rest day: the squeeze walk loads the index.";
     if(st.core.complete)return "Warm-up core is done and locked. Extra drills open when today's target is met.";
     if(id!=="sq"&&st.core.pool.indexOf(i)<0)return "Not in today's core. It opens as an extra drill after today's target.";
+    if(id==="sq"&&st.core.sqDone)return "Done today. The squeeze walk is finished. Extras open after the whole list.";
+    if(id!=="sq"&&st.core.done(i))return "Done today. This drill is finished. Extra drills open after the whole list.";
     return null;
   }
   var kid=null;
@@ -925,7 +944,12 @@ function lockReasonFor(id){
   if(m==="rest")return "Hands rest day: no switch or engine sessions today.";
   if(!st.core.complete)return "Finish the warm-up core first ("+st.core.remaining+" left).";
   if(kid!=="A"&&!st.aMet)return "Finish today's Key A block first ("+st.a.count+"/"+st.t.aN+" sessions).";
-  if(!st.complete&&!onTodaysList(id,st))return "Not on today's list. Free choice opens after the whole list, songs included.";
+  if(!st.complete){
+    var ls=listStatus(id,st);
+    if(ls==="done")return "Done today. This one is finished. Free choice opens after the whole list, songs included.";
+    if(ls==="cover")return "Do all four Key A pairs once first, then repeat.";
+    if(ls!=="ok")return "Not on today's list. Free choice opens after the whole list, songs included.";
+  }
   return null;
 }
 /* ---------- v5: real-clock timers, auto-pause, wake lock, one timer at a time, saved finished session ---------- */
@@ -1005,19 +1029,29 @@ function parseTid(id){
 function countToday(type,head,minSecs,prefix){
   return todayLogs().filter(function(e){return e.type===type&&(prefix?(e.head&&e.head.indexOf(head)===0):e.head===head)&&(e.secs||0)>=minSecs;}).length;
 }
-function onTodaysList(id,st){
-  var pt=parseTid(id);if(!pt)return true;
-  if(pt.kind==="sp")return pt.k==="A"&&curDow()===6;
-  if(pt.k==="A")return pt.kind==="sw"&&st.a.count<st.t.aN;
-  if(st.t.maintSec<=0)return false;
+function listStatus(id,st){
+  var pt=parseTid(id);if(!pt)return "ok";
+  if(pt.kind==="sp")return (pt.k==="A"&&curDow()===6)?"ok":"off";
+  if(pt.k==="A"){
+    if(pt.kind!=="sw"||!(st.t.aN>0))return "off";
+    if(st.a.count>=st.t.aN)return "done";
+    var per={},cov=0;
+    A_PAIRS.forEach(function(p){per[p]=countToday("pair","Key of A \u00b7 "+p,MIN_SEC,false);if(per[p]>0)cov++;});
+    if(pt.pn&&per[pt.pn]>=1&&cov<4&&st.t.aN>=4)return "cover";
+    return "ok";
+  }
+  if(st.t.maintSec<=0)return "off";
   var tasks=maintTasks();
   if(pt.kind==="sw"){
     var need=tasks.filter(function(x){return x.kind==="pair"&&x.k===pt.k&&x.pn===pt.pn;}).length;
-    return need>0&&countToday("pair","Key of "+pt.k+" \u00b7 "+pt.pn,MIN_SEC_MAINT,false)<need;
+    if(need<=0)return "off";
+    return countToday("pair","Key of "+pt.k+" \u00b7 "+pt.pn,MIN_SEC_MAINT,false)<need?"ok":"done";
   }
   var need2=tasks.filter(function(x){return x.kind==="eng"&&x.k===pt.k&&x.n===pt.n;}).length;
-  return need2>0&&countToday("engine","Key of "+pt.k+" \u00b7 Eng "+pt.n+" ",MIN_SEC_MAINT,true)<need2;
+  if(need2<=0)return "off";
+  return countToday("engine","Key of "+pt.k+" \u00b7 Eng "+pt.n+" ",MIN_SEC_MAINT,true)<need2?"ok":"done";
 }
+function onTodaysList(id,st){return listStatus(id,st)==="ok";}
 
 function flashLockToast(msg){
   var el=document.getElementById("lockMsg");
@@ -1084,7 +1118,7 @@ function squeezeCardHTML(){
   makeTimer("sq",SQ_SEC,{noMetro:true});
   var last=null;for(var i=0;i<state.log.length;i++){var e=state.log[i];if(e.type==="warmup"&&e.head===SQ_NAME){last=e;break;}}
   var tm=timers.sq;
-  return '<div class="drill"><div class="drill-top"><div><div class="drill-name">'+SQ_NAME+'</div><div class="drill-desc">Thumb behind the neck, index flat across all 6 strings, squeeze 5 s, release fully, walk up and down the frets. No strumming, no metronome, no mark.</div></div>'+timerHTML("sq",SQ_SEC)+'</div>'+
+  return '<div class="drill" id="drill-sq"><div class="drill-top"><div><div class="drill-name">'+SQ_NAME+'</div><div class="drill-desc">Thumb behind the neck, index flat across all 6 strings, squeeze 5 s, release fully, walk up and down the frets. No strumming, no metronome, no mark.</div></div>'+timerHTML("sq",SQ_SEC)+'</div>'+
     '<div class="lastbox">'+(last?'Last done: <b>'+last.date+'</b>':'Not logged yet')+'</div>'+
     '<div style="text-align:right;margin-top:8px"><button class="savebtn" data-savefor="sq" data-sqsave="1"'+((tm&&tm.completed)?'':' disabled')+'>Log</button></div></div>';
 }
@@ -1102,10 +1136,32 @@ function lastEngTsBeforeToday(k,n){var pre="Key of "+k+" \u00b7 Eng "+n+" ",tk=t
 function stalestEng(k,list,count){
   return list.slice().sort(function(a,b){var d=lastEngTsBeforeToday(k,a)-lastEngTsBeforeToday(k,b);return d!==0?d:a-b;}).slice(0,count);
 }
+function defaultPairs(K){return K==="G"?["G\u2192C","Em\u2192G"]:["G\u2192A","A\u2192Em"];}
+function computePairSlots(K){
+  var pl=activePlan(),out=[],def=defaultPairs(K);
+  if(pl&&pl.switches&&Array.isArray(pl.switches[K])){
+    pl.switches[K].forEach(function(raw){
+      var nm=String(raw).replace(/->/g,"\u2192").replace(/\s+/g,"").toLowerCase(),hit=null;
+      Object.keys(state.pairs[K]||{}).forEach(function(pn){if(pn.replace(/\s+/g,"").toLowerCase()===nm)hit=pn;});
+      if(hit&&out.indexOf(hit)<0&&out.length<2)out.push(hit);
+    });
+  }
+  def.forEach(function(pn){if(out.length<2&&out.indexOf(pn)<0)out.push(pn);});
+  return out;
+}
+function slotCacheObj(){
+  var tk0=todayKey(),pk0=(state.plan&&state.plan.weekOf)||"";
+  if(!state.slotCache||state.slotCache.day!==tk0||state.slotCache.plan!==pk0)state.slotCache={day:tk0,plan:pk0};
+  return state.slotCache;
+}
+function pairSlots(K){
+  var c=slotCacheObj(),key="P"+K;
+  if(c[key]&&c[key].length===2&&c[key].every(function(pn){return !!(state.pairs[K]&&state.pairs[K][pn]);}))return c[key].slice();
+  var out=computePairSlots(K);c[key]=out.slice();save();return out;
+}
 function maintTasks(){
   var dow=curDow(),isG=(dow!==2&&dow!==4&&dow!==6),t=[],K=isG?"G":"D";
-  if(isG){t.push({kind:"pair",k:"G",pn:"G\u2192C"},{kind:"pair",k:"G",pn:"Em\u2192G"});}
-  else{t.push({kind:"pair",k:"D",pn:"G\u2192A"},{kind:"pair",k:"D",pn:"A\u2192Em"});}
+  pairSlots(K).forEach(function(pn){t.push({kind:"pair",k:K,pn:pn});});
   var slots=engineSlots(K),seen={};
   slots.forEach(function(n){seen[n]=(seen[n]||0)+1;t.push({kind:"eng",k:K,n:n,occ:seen[n],of:slots.filter(function(x){return x===n;}).length});});
   return t;
@@ -1161,6 +1217,7 @@ function parsePlan(txt){
   if(o.bpm&&typeof o.bpm==="object"){c.bpm={};Object.keys(o.bpm).forEach(function(k0){var k=k0.replace(/->/g,"\u2192"),v=+o.bpm[k0];if(v>=20&&v<=250&&/^[A-Z]\|.+$/.test(k))c.bpm[k]=Math.round(v);});}
   if(o.engines&&typeof o.engines==="object"){c.engines={};["G","D"].forEach(function(k){if(Array.isArray(o.engines[k]))c.engines[k]=o.engines[k].map(Number).filter(function(n){return n>=1&&n<=8;}).slice(0,6);});}
   if(o.songs&&typeof o.songs==="object"){c.songs={};Object.keys(o.songs).forEach(function(d){if(/^[0-6]$/.test(d)&&Array.isArray(o.songs[d]))c.songs[d]=o.songs[d].map(function(x){return String(x).slice(0,80);}).slice(0,8);});}
+  if(o.switches&&typeof o.switches==="object"){c.switches={};["G","D"].forEach(function(k){if(Array.isArray(o.switches[k]))c.switches[k]=o.switches[k].map(function(x){return String(x).replace(/->/g,"\u2192").slice(0,20);}).slice(0,3);});}
   return {plan:c};
 }
 function renderPlanBox(){
@@ -1172,8 +1229,7 @@ function renderPlanBox(){
   else{el.className="lockbanner";el.textContent="The plan for the week of "+lab+" is not active today. Defaults are in use; ask for the next plan.";}
 }
 function engineSlots(k){
-  var tk0=todayKey(),pk0=(state.plan&&state.plan.weekOf)||"";
-  if(!state.slotCache||state.slotCache.day!==tk0||state.slotCache.plan!==pk0)state.slotCache={day:tk0,plan:pk0};
+  slotCacheObj();
   if(state.slotCache[k])return state.slotCache[k].slice();
   var out=computeEngineSlots(k);
   state.slotCache[k]=out.slice();save();
@@ -1249,6 +1305,81 @@ var songMark={};
 /* storage and backup line */
 function backupAgeDays(){var lb=state.lastBackup;if(!lb)return null;return Math.floor((Date.now()-lb)/86400000);}
 
+
+/* ---------- v6: fold done blocks, next-up bar, start-button state ---------- */
+var foldOpen={};
+function wrapBlock(n,html,done,blk){
+  var attr=blk?' data-blk="'+blk+'"':'';
+  if(!done)return '<div'+attr+' class="tblock">'+html+'</div>';
+  var m=html.match(/^<div class="tblock-h">([\s\S]*?)<\/div>([\s\S]*)$/);
+  if(!m)return '<div'+attr+' class="tblock done">'+html+'</div>';
+  return '<div'+attr+' class="tblock done"><details class="tfold" data-fold="'+n+'"'+(foldOpen[n]?' open':'')+'><summary class="tblock-h">'+m[1]+'</summary>'+m[2]+'</details></div>';
+}
+function computeNext(){
+  var st=dayStatus();
+  if(st.complete)return {done:true};
+  var core=st.core,t=st.t,tl=todayLogs();
+  if(!core.complete){
+    var cand=[0];
+    var nd=core.nIdx.filter(core.done).length,rd=core.rIdx.filter(core.done).length;
+    if(core.short){cand=[0];}
+    else{
+      if(nd<core.needN)core.nIdx.forEach(function(i){cand.push(i);});
+      if(rd<core.needR)core.rIdx.forEach(function(i){cand.push(i);});
+      cand.push(8,9);
+    }
+    for(var i=0;i<cand.length;i++){var w=cand[i];if(!core.done(w)){var bp=WU_TARGET[w]||0;return {label:WARMUPS[w].name,sub:fmt(WARMUPS[w].sec)+(bp?" \u00b7 "+bp+" BPM":""),go:"wu|"+w};}}
+    if(core.sqReq&&!core.sqDone)return {label:SQ_NAME,sub:"2:00 \u00b7 no mark",go:"sq"};
+    return {label:"Finish the warm-up core",sub:core.remaining+" left",go:"wu|"+core.pool[0]};
+  }
+  if(t.aN>0&&!st.aMet){
+    var per={};A_PAIRS.forEach(function(p){per[p]=countToday("pair","Key of A \u00b7 "+p,MIN_SEC,false);});
+    var pn=null;
+    if(t.aN>=4){A_PAIRS.forEach(function(p){if(pn===null&&per[p]===0)pn=p;});}
+    if(pn===null)pn=weakestA();
+    var tg=pairTarget("A",pn);
+    return {label:"Key A \u00b7 "+pn,sub:tg+" BPM \u00b7 L2 \u00b7 "+st.a.count+"/"+t.aN+" done",go:"pair|A|"+pn+"|"+tg};
+  }
+  if(t.maintSec>0&&!st.mMet){
+    var tasks=maintTasks();
+    for(var j=0;j<tasks.length;j++){
+      var tk=tasks[j];
+      if(tk.kind==="pair"){
+        var hd="Key of "+tk.k+" \u00b7 "+tk.pn;
+        if(!tl.some(function(e){return e.type==="pair"&&e.head===hd&&(e.secs||0)>=MIN_SEC_MAINT;})){var g=pairTarget(tk.k,tk.pn);return {label:tk.k+" \u00b7 "+tk.pn,sub:g+" BPM \u00b7 2:00",go:"pair|"+tk.k+"|"+tk.pn+"|"+g};}
+      } else {
+        var pre="Key of "+tk.k+" \u00b7 Eng "+tk.n+" ";
+        var cnt=tl.filter(function(e){return e.type==="engine"&&e.head&&e.head.indexOf(pre)===0&&(e.secs||0)>=MIN_SEC_MAINT;}).length;
+        if(cnt<tk.occ){var g2=engTarget(tk.k,tk.n);return {label:tk.k+" engine "+tk.n+(tk.of>1?" ("+tk.occ+" of "+tk.of+")":""),sub:g2+" BPM \u00b7 2:00",go:"eng|"+tk.k+"|"+tk.n+"|"+g2};}
+      }
+    }
+  }
+  if(t.songSec>0&&!st.sMet){
+    var sl=songPlanToday(),pick=null;
+    sl.forEach(function(x){if(!pick&&!x.done)pick=x;});
+    if(!pick&&sl.length)pick=sl[0];
+    if(pick)return {label:pick.song.name,sub:round1(pick.song.mins||0)+" min",go:"song|"+pick.song.id};
+  }
+  return {done:true};
+}
+function renderNextBar(nx){
+  var nb=document.getElementById("nextBar");if(!nb)return;
+  if(nx===undefined)nx=computeNext();
+  if(!nx||nx.done){nb.innerHTML='<span class="nb-done">Today\'s list is done. Free choice is open.</span>';nb.removeAttribute("data-nbgo");return;}
+  nb.setAttribute("data-nbgo",nx.go);
+  nb.innerHTML='<span class="nb-l">Next</span><span class="nb-t"><b>'+escapeHtml(nx.label)+'</b><small>'+escapeHtml(nx.sub||"")+'</small></span><button class="tgo" data-nbgo-btn="1">Go</button>';
+}
+function refreshStartButtons(){
+  var els=document.querySelectorAll("[data-tstart]");
+  for(var i=0;i<els.length;i++){
+    var id=els[i].getAttribute("data-tstart"),why=null;
+    try{why=lockReasonFor(id);}catch(e){}
+    var t=timers[id],live=!!(t&&(t.run||t.completed));
+    els[i].classList.toggle("lockedbtn",!!why&&!live);
+    if(why&&!live)els[i].setAttribute("title",why);else els[i].removeAttribute("title");
+  }
+}
+
 /* ---- Today card ---- */
 function titem(done,txt,sub,btn){return '<div class="titem'+(done?' done':'')+'"><span class="ck">'+(done?'\u2713':'')+'</span><span class="tx">'+txt+(sub?'<span class="sub">'+sub+'</span>':'')+'</span>'+(btn||'')+'</div>';}
 function tgoBtn(attr,label){return '<button class="tgo" '+attr+'>'+(label||'Go')+'</button>';}
@@ -1292,7 +1423,7 @@ function renderToday(){
   if(core.sqReq)b1+=titem(core.sqDone,SQ_NAME,'2:00 \u00b7 timer in the Warm-up section \u00b7 required \u00b7 no mark','');
   else b1+='<div class="tnote2">Hands rest day: the squeeze walk is skipped to protect the index.</div>';
   if(core.short)b1+='<div class="tnote2">Short day (10 minutes): 1-2-3-4, squeeze timer, 1 Key A session, 1 song run-through.</div>';
-  h+='<div class="tblock'+(core.complete?' done':'')+'">'+b1+'</div>';
+  h+=wrapBlock(1,b1,core.complete,'');
 
   /* block 2: Key A */
   var b2;
@@ -1307,15 +1438,15 @@ function renderToday(){
     A_PAIRS.forEach(function(pn){
       var pd=state.pairs.A[pn],tg=pairTarget("A",pn),dn=(pairsDone["Key of A \u00b7 "+pn]||0)>0;
       if(dn)covered++;
-      b2+=titem(dn,pn,tg+' BPM \u00b7 L2 \u00b7 now '+pd.curStreak+'/'+UNLOCK_STREAK+' @ '+pd.curBpm+'<span class="bandline">'+bandText("sw",tg,180)+'</span>',tgoBtn('data-tgo="pair|A|'+pn+'|'+tg+'"'));
+      b2+=titem(dn,pn,tg+' BPM \u00b7 L2 \u00b7 now '+pd.curStreak+'/'+UNLOCK_STREAK+' @ '+pd.curBpm+'<span class="bandline">'+bandText("sw",tg,180)+'</span>',(dn?'':tgoBtn('data-tgo="pair|A|'+pn+'|'+tg+'"')));
     });
     if(m!=="short"){
       var weak=weakestA(),reps=Math.max(0,Math.min(3,st.a.count-covered)),wtg=pairTarget("A",weak);
-      b2+=titem(reps>=3,'Repeat the weakest pair: '+weak,reps+'/3 repeats \u00b7 '+wtg+' BPM \u00b7 L2<span class="bandline">'+bandText("sw",wtg,180)+'</span>',tgoBtn('data-tgo="pair|A|'+weak+'|'+wtg+'"'));
+      b2+=titem(reps>=3,'Repeat the weakest pair: '+weak,reps+'/3 repeats \u00b7 '+wtg+' BPM \u00b7 L2<span class="bandline">'+bandText("sw",wtg,180)+'</span>',(reps>=3?'':tgoBtn('data-tgo="pair|A|'+weak+'|'+wtg+'"')));
     }
-    b2+='<div class="tnote2">After 3 clean at the same BPM go +2. A failed pass: drop 2. Mark honestly, lower mark when torn.</div>';
+    b2+='<div class="tnote2">Each pair once, then repeats. After 3 clean at the same BPM go +2. A failed pass: drop 2. Mark honestly, lower mark when torn.</div>';
   }
-  h+='<div data-blk="2" class="tblock'+(t.aN>0&&st.aMet?' done':'')+'">'+b2+'</div>';
+  h+=wrapBlock(2,b2,t.aN>0&&st.aMet,'2');
 
   /* block 3: maintenance and engines */
   var b3;
@@ -1336,29 +1467,28 @@ function renderToday(){
         dn=cnt>=tk.occ;
         label=tk.k+' engine '+tk.n+' \u00b7 '+en.name+(tk.of>1?' ('+tk.occ+' of '+tk.of+')':'');sub=tg2+' BPM \u00b7 2:00 \u00b7 '+en.sig+'<span class="bandline">'+bandText("sw",tg2,120)+'</span>';go='data-tgo="eng|'+tk.k+'|'+tk.n+'|'+tg2+'"';
       }
-      b3+=titem(dn,label,sub,tgoBtn(go));
+      b3+=titem(dn,label,sub,dn?'':tgoBtn(go));
     });
   }
-  h+='<div data-blk="3" class="tblock'+(t.maintSec>0&&st.mMet?' done':'')+'">'+b3+'</div>';
+  h+=wrapBlock(3,b3,t.maintSec>0&&st.mMet,'3');
 
   /* block 4: songs chosen for today */
   var songReq=t.songSec>0,sl=songPlanToday();
   var b4='<div class="tblock-h"><b>4 \u00b7 Songs \u00b7 '+(songReq?'required':'optional today')+'</b><span>'+(t.songSec===1?(st.sMet?'1 run done':'1 run-through'):Math.round(st.s.sec/60)+' / '+PLAN.songMin+' min')+'</span></div>';
   if(!sl.length)b4+=titem(false,'Add songs in Repertoire to get a daily list','','');
-  sl.forEach(function(x){var sg=x.song;b4+=titem(x.done,escapeHtml(sg.name),round1(sg.mins||0)+' min \u00b7 '+escapeHtml(String(sg.key||'?'))+'<span class="bandline">'+bandText("song",0,Math.round((sg.mins||0)*60))+'</span>','');});
+  sl.forEach(function(x){var sg=x.song;b4+=titem(x.done,escapeHtml(sg.name),round1(sg.mins||0)+' min \u00b7 '+escapeHtml(String(sg.key||'?'))+'<span class="bandline">'+bandText("song",0,Math.round((sg.mins||0)*60))+'</span>',(x.done?'':tgoBtn('data-tgo="song|'+sg.id+'"')));});
   b4+='<div class="tnote2">'+(st.open123?'Open':'Unlocks after blocks 1-3')+' \u00b7 pick a chip, then tap "+ practiced" in Repertoire after each run.</div>';
-  h+='<div data-blk="4" class="tblock'+((songReq&&st.sMet)?' done':'')+'">'+b4+'</div>';
+  h+=wrapBlock(4,b4,songReq&&st.sMet,'4');
 
   /* weekly */
-  if(dow===6||dow===3){
+  if(dow===6||dow===0){
     var wk='<div class="tblock-h"><b>This week</b><span>'+DOW_NAMES[dow]+'</span></div>';
     if(dow===6){
       var sp={};todayLogs().forEach(function(e){if(e.type==="sprint"&&isAHead(e.head))sp[e.head]=1;});
       var spn=Object.keys(sp).length;
       wk+=titem(spn>=4,'Sprint every Key A pair once',spn+'/4 \u00b7 60 s each, no metronome \u00b7 open a pair in Keys','');
     } else {
-      var bp=blindPair();
-      wk+=titem(tickOn("blind"),'Blind check: record your first '+bp+' session','voice memo for the full 3:00 \u00b7 recount blind \u00b7 use the higher count',tgoBtn('data-ttick="blind"',tickOn("blind")?'Undo':'Tick'));
+      wk+='<div class="tnote2" style="margin:0">Review day: back up, then send your tutor your hand pain (0-10), your energy (1-5) and one line on what you hear in your friends\' recordings.</div>';
     }
     h+='<div class="tblock">'+wk+'</div>';
   }
@@ -1367,8 +1497,9 @@ function renderToday(){
   h+='<div class="tstatus'+(due?' warn':'')+'">'+(bd2===null?'No backup yet.':'Last backup: '+(bd2===0?'today':bd2+' day'+(bd2===1?'':'s')+' ago')+'.')+(due?' Back up now.':'')+' <button class="tgo" data-tbackup="1">Back up</button><br><span class="sub" style="font-size:10.5px">Storage: '+(window._persist===true?'protected by the browser':(window._persist===false?'not protected, the browser may clear it, so back up weekly':'checking'))+'</span></div>';
   h+='<div class="tnote2">Anything beyond the four blocks is extra for you.</div>';
   el.innerHTML=h;
-  var blk=!core.complete?null:((!st.aMet&&t.aN>0)?"2":((!st.mMet&&t.maintSec>0)?"3":null));
-  if(blk){var nx=el.querySelector('[data-blk="'+blk+'"] .titem:not(.done) .tgo[data-tgo]');if(nx)nx.closest(".titem").classList.add("next");}
+  var nx0=computeNext();
+  if(nx0&&nx0.go){var nb0=el.querySelector('.tgo[data-tgo="'+nx0.go+'"]');if(nb0)nb0.closest(".titem").classList.add("next");}
+  renderNextBar(nx0);
 }
 
 function renderLocks(){
@@ -1392,10 +1523,23 @@ function renderLocks(){
   var fl=document.getElementById("freeLockNote");if(fl)fl.textContent=st.complete?"Counts toward minutes today. Never touches streaks or gates.":"Free practice unlocks after today's target is met, songs included.";
 }
 function warmSignature(){var st=dayStatus();return (st.complete?"x":(st.core.complete?"c":"p"))+"|"+(st.core.complete?"":st.core.pool.join(","))+"|"+(st.core.sqReq?"s":"n");}
-function renderDaily(){renderToday();renderLocks();if(warmSignature()!==_warmSig)renderWarmup();}
+function renderDaily(){renderToday();renderLocks();if(warmSignature()!==_warmSig)renderWarmup();refreshStartButtons();}
 function gotoTask(s){
   bpmManual=false;
   var p=s.split("|"),kind=p[0],k=p[1];
+  if(kind==="wu"||kind==="sq"){
+    var wd=document.getElementById("warmup"),wdet=wd&&wd.closest("details");if(wdet)wdet.open=true;
+    var wel=document.getElementById(kind==="sq"?"drill-sq":"drill-wu"+p[1]);
+    try{(wel||wd).scrollIntoView({behavior:"smooth",block:"center"});}catch(err){}
+    return;
+  }
+  if(kind==="song"){
+    var sdet=document.getElementById("songsDetails");if(sdet)sdet.open=true;
+    if(!dayStatus().open123)flashLockToast("Songs unlock after the warm-up core, the Key A block and maintenance are done.");
+    var sel=document.getElementById("songcard-"+p[1]);
+    try{(sel||document.getElementById("songsBody")).scrollIntoView({behavior:"smooth",block:"center"});}catch(err){}
+    return;
+  }
   var kd=document.getElementById("keysDetails");if(kd)kd.open=true;
   openKey[k]=true;
   if(kind==="pair"){openPair[k]=p[2];if(!activeTimerId){setBpm(+p[3]);setSig("4/4");}}
@@ -1422,6 +1566,12 @@ document.getElementById("today").addEventListener("click",function(e){
   if((t=e.target.closest("[data-ttick]"))){tickToggle(t.getAttribute("data-ttick"));renderToday();return;}
   if((t=e.target.closest("[data-tgo]"))){gotoTask(t.getAttribute("data-tgo"));return;}
 });
+document.getElementById("nextBar").addEventListener("click",function(e){
+  if(e.target.closest("[data-nbgo-btn]")){var g=this.getAttribute("data-nbgo");if(g)gotoTask(g);}
+});
+document.getElementById("today").addEventListener("toggle",function(e){
+  var d=e.target;if(d&&d.getAttribute){var n=d.getAttribute("data-fold");if(n)foldOpen[n]=d.open;}
+},true);
 document.getElementById("freeLog").onclick=function(){
   var st=dayStatus();
   if(!st.complete){flashLockToast("Free practice unlocks after today's target is met.");return;}
@@ -1629,7 +1779,7 @@ document.getElementById("keys").addEventListener("click",function(e){
     honestMark[smKey]=honestMark[smKey]===smk?null:smk;
     saveSprintInputDrafts(); // preserve any typed number before re-rendering wipes the input
     renderKeys();
-    restoreSprintInputDrafts();refreshBandChips();
+    restoreSprintInputDrafts();refreshBandChips();refreshStartButtons();
     return;
   }
   if((t=e.target.closest("[data-spsave]"))){
@@ -1797,7 +1947,7 @@ function renderSongs(){
     state.songs.forEach(function(sg){
       var stCls = sg.status==="ready"?"ready":sg.status==="comfortable"?"comfortable":"learning";
       var todayMins = (sg.todayCount||0)*(sg.mins||0);
-      h+='<div class="song-card">'+
+      h+='<div class="song-card" id="songcard-'+sg.id+'">'+
         '<div class="song-head">'+
           '<div>'+
             '<div class="song-name">'+escapeHtml(sg.name)+'</div>'+
@@ -1910,7 +2060,7 @@ if(songsBodyEl)songsBodyEl.addEventListener("click",function(e){
       sg.totalCount=(sg.totalCount||0)+1;
       // log a run-through so it flows into daily minutes + history (secs from song length)
       pushLog({type:"song",head:"Song \u00b7 "+sg.name,meta:(sg.key?sg.key+" \u00b7 ":"")+(sg.mins?round1(sg.mins)+" min run":"run-through")+" \u00b7 "+labelOf(smk)+(sraw==="lost"?" \u00b7 lost count":""),secs:Math.round((sg.mins||0)*60),songId:sg.id,mark:smk,range:rangeLabel("song",0,Math.round((sg.mins||0)*60),sraw),lost:(sraw==="lost")||undefined});
-      songMark[pid]=null; save(); renderSongs(); renderLog(); renderWeek(); renderStreak();
+      songMark[pid]=null; save(); renderSongs(); renderLog(); renderWeek(); renderStreak(); returnToToday();
     }
     return;
   }
@@ -1918,19 +2068,15 @@ if(songsBodyEl)songsBodyEl.addEventListener("click",function(e){
   if((t=e.target.closest("[data-songminus]"))){
     var mid=t.getAttribute("data-songminus");
     var msg=state.songs.find(function(x){return x.id===mid;});
-    if(msg && (msg.todayCount||0)>0){
-      msg.todayCount=msg.todayCount-1;
-      if(msg.totalCount>0)msg.totalCount=msg.totalCount-1;
-      // remove most recent song log entry for this song from today
-      var tk2=todayKey();
-      for(var i=0;i<state.log.length;i++){
-        if(state.log[i].type==="song"&&state.log[i].songId===mid&&state.log[i].dayKey===tk2){
-          if(state.log[i].secs)state.total=Math.max(0,(state.total||0)-1);
-          state.log.splice(i,1);break;
-        }
-      }
-      save(); renderSongs(); renderLog(); renderWeek(); renderStreak(); renderDaily();
-    }
+    var tk2=todayKey(),idx=-1;
+    for(var i=0;i<state.log.length;i++){if(state.log[i].type==="song"&&state.log[i].songId===mid&&state.log[i].dayKey===tk2){idx=i;break;}}
+    if(!msg||idx<0){flashToast("Nothing to undo","Only today's last run of this song can be undone.");return;}
+    if(!window.confirm("Remove your last run of \""+msg.name+"\" from today?"))return;
+    msg.todayCount=Math.max(0,(msg.todayCount||0)-1);
+    if(msg.totalCount>0)msg.totalCount=msg.totalCount-1;
+    if(state.log[idx].secs)state.total=Math.max(0,(state.total||0)-1);
+    state.log.splice(idx,1);
+    save(); renderSongs(); renderLog(); renderWeek(); renderStreak(); renderDaily();
     return;
   }
   // status set on a card
@@ -2167,6 +2313,26 @@ document.getElementById("planClear").onclick=function(){
 };
 try{if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().then(function(ok){window._persist=!!ok;renderToday();}).catch(function(){});}}catch(err){}
 try{if("serviceWorker" in navigator&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register("sw.js").catch(function(){});}}catch(err){}
+
+document.getElementById("planLoad").onclick=function(){document.getElementById("planFile").click();};
+document.getElementById("planFile").onchange=function(){
+  var inp=this,f=inp.files&&inp.files[0];inp.value="";
+  if(!f)return;
+  if(f.size===0){flashToast("Plan not loaded","The file is empty.");return;}
+  if(f.size>100000){flashToast("Plan not loaded","That file is too big to be a plan (over 100 KB).");return;}
+  var rd=new FileReader();
+  rd.onload=function(){
+    var txt=String(rd.result||"").replace(/^\uFEFF/,"");
+    var r=parsePlan(txt);
+    if(r.err){flashToast("Plan not loaded",r.err);return;}
+    state.plan=r.plan;state.slotCache=null;save();
+    document.getElementById("planText").value=txt;
+    renderPlanBox();renderDaily();
+    flashToast("Plan loaded","Week of "+r.plan.weekOf+". The Today card now follows it.");
+  };
+  rd.onerror=function(){flashToast("Plan not loaded","The file could not be read.");};
+  rd.readAsText(f);
+};
 </script>
 </body>
 </html>

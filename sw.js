@@ -1,6 +1,6 @@
 /* Guitar Trainer service worker: caches the app shell so it opens offline.
    Your practice data is NOT stored here. It stays in the browser's localStorage. */
-var CACHE = "guitar-trainer-v6";
+var CACHE = "guitar-trainer-v7";
 var SHELL = ["./guitar_trainer.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }));
