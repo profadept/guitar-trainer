@@ -1,5 +1,5 @@
-/* Guitar Trainer v7.2: cache only its own app shell; never touch practice data. */
-const CACHE = 'guitar-trainer-v12-v72';
+/* Guitar Trainer v7.3: cache only its own app shell; never touch practice data. */
+const CACHE = 'guitar-trainer-v13-v73';
 const SHELL = ['guitar_trainer.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(p=>new URL(p,self.registration.scope).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('guitar-trainer-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
