@@ -1,11 +1,1 @@
-# Guitar Trainer v6 — installation
-
-**Back up your current app before replacing anything.** Keep the exported JSON separately; this release contains no personal practice data or simulated sessions.
-
-1. Download and extract this ZIP. Keep `guitar_trainer.html`, `sw.js`, `manifest.webmanifest`, `icon-192.png`, and `icon-512.png` together. Replace the equivalent old hosted files at the same address if using the existing PWA. For a standalone local HTML copy, open `guitar_trainer.html`; persistence depends on the browser. PWA installation/service worker requires a suitable secure origin such as HTTPS or localhost.
-2. Open/refresh the new app. Confirm title `Guitar Trainer 6`. If the old records are already there, do not import a stale backup. Otherwise use **More → Practice log → Import backup** and choose your newest real JSON. Confirm the 138-day streak / 3,294 records as of Dec 3, or the actual newer values. Save a new v6 backup after verifying. Do not delete the old app or backup until verified.
-3. On Friday Dec 4 the built-in pilot starts. Before that date the old Today flow remains available. If needed, load the separate pilot JSON using **Plan → Load plan file → Apply** (the built-in plan is identical; loading again is unnecessary). Dates use the device's local date/time. Do not change the clock to advance.
-4. Choose Normal (70 min), Tired day (30 min) or Recovery (10 min). Tap Start next exercise. Count exact mistakes, select hand condition and main difficulty if needed, then save; follow the next assigned task. Do not perform additional targeted rehearsal while retention is pending. Pause and rest if needed; a paused timed test is not qualification. Use Pain/stop for safety.
-5. Export JSON after Sunday Dec 6 practice and share it with the coach for Dec 7–13 plan. The app has a default schedule if the next plan is late.
-
-See GUITAR_HANDOFF.md for the methodology, CHANGELOG.md for changes and TEST_REPORT.md for what was actually tested. Installed-PWA/offline behavior was not verified in the test environment; keep backups and verify on your phone before relying on it offline. The coach cannot hear mistakes automatically: grading is based on your honest entered count and hand report.
+My Guitar Trainer App V6.1
