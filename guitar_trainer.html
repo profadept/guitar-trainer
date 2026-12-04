@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Guitar Trainer</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f1518">
@@ -366,11 +366,15 @@ details[open] summary .chev{transform:rotate(180deg)}
 .tfold[open]>summary{margin-bottom:6px}
 .tfold[open]>summary b::before{content:"\25BE "}
 .tblock.done .tblock-h b{color:var(--muted)}
+/* Coach v6 — mobile-first, restrained and high contrast */
+:root{--bg:#101518;--bg2:#151d22;--card:#1c252a;--card2:#243138;--line:#304047;--line2:#43545c;--text:#eef4f5;--muted:#b3c1c8;--dim:#9aabb4;--teal:#2dd4bf;--green:#2dd4bf;--teal-d:#183330;--green-d:#183330;--amber:#fbbf24;--amber-d:#352b18;--red:#f0a096;--red-d:#3b2222;--blue:#90bdea}
+body{font-family:'Hanken Grotesk',system-ui,-apple-system,sans-serif;padding-bottom:calc(82px + env(safe-area-inset-bottom));line-height:1.55} .wrap{max-width:660px;padding:0 16px} h1,h2,h3{font-family:'Bricolage Grotesk',system-ui,sans-serif} button,input,select,textarea{font:inherit} button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:3px} button:disabled{cursor:not-allowed;opacity:.55} .coach-version{font-size:10px;color:var(--dim);font-weight:500;vertical-align:middle;border:1px solid var(--line2);border-radius:5px;padding:2px 6px} #appHeader{display:flex;justify-content:space-between;align-items:center;padding-top:21px} #appHeader h1{color:var(--text);font-size:25px} .coach-kicker{font-size:12px;color:var(--muted);margin-top:1px} .coach-icon{min-height:44px;padding:8px 15px;border:1px solid var(--line);border-radius:10px;color:var(--text);background:var(--card)} .streakbox.green .num{color:var(--amber)} .streakbox .num{font-family:inherit} .streakbox .lbl{color:var(--muted)} .streakbox{border-radius:13px} .metro{position:relative;top:auto;padding:11px 13px} body.coach-active .metro{position:sticky;top:4px;z-index:20} body.coach-active .metro .nextbar{display:none} .metro-input:disabled{opacity:1;color:var(--teal)} .metro-adj:disabled{opacity:.35} #nextBar{margin-top:6px} #nextBar:empty{display:none} .coach-shell{display:grid;gap:14px} .coach-hero{padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card)} .coach-overline{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);font-weight:700} .coach-title{font-size:22px;line-height:1.2;margin:5px 0} .coach-sub{color:var(--muted);font-size:13px} .coach-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap} .coach-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0} .coach-metric{background:var(--bg2);padding:9px;border:1px solid var(--line);border-radius:10px;min-width:0} .coach-metric span{display:block;font-size:11px;color:var(--muted)} .coach-metric b{display:block;font-size:22px;line-height:1.3;font-variant-numeric:tabular-nums;overflow-wrap:anywhere} .coach-meter{height:7px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 5px} .coach-meter>span{display:block;height:100%;background:var(--teal);border-radius:99px} .coach-meter.gold>span{background:var(--amber)} .coach-primary,.coach-secondary,.coach-danger{border:1px solid transparent;min-height:46px;padding:11px 15px;border-radius:10px;font-weight:650;cursor:pointer;line-height:1.25} .coach-primary{background:var(--teal);color:#092421} .coach-secondary{background:var(--bg2);color:var(--text);border-color:var(--line2)} .coach-danger{background:var(--red-d);border-color:#77433f;color:var(--red)} .coach-full{width:100%} .coach-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px} .coach-actions>*{flex:1 1 100px} .coach-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px} .coach-modes button{min-height:44px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:13px;padding:7px 4px} .coach-modes button[aria-pressed=true]{border-color:var(--teal);background:var(--teal-d);color:var(--teal);font-weight:700} .coach-notice{padding:11px 13px;border-left:3px solid var(--teal);border-radius:6px;background:var(--teal-d);font-size:13px;color:var(--text)} .coach-notice.warn{background:var(--amber-d);border-color:var(--amber)} .coach-notice.danger{background:var(--red-d);border-color:var(--red)} .coach-section{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg2)} .coach-block{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px} .coach-block:last-child{border-bottom:0} .coach-block .status{font-weight:bold;color:var(--muted);text-align:center} .coach-block.complete .status,.coach-block.current .status{color:var(--teal)} .coach-block.locked{color:var(--muted)} .coach-block small{color:var(--muted);font-size:12px} .coach-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--card)} .coach-card .coach-primary{margin-top:12px} .coach-timer{font:700 clamp(44px,13vw,68px)/1.12 'JetBrains Mono',ui-monospace,monospace;text-align:center;font-variant-numeric:tabular-nums;margin:15px 0 4px;letter-spacing:-.045em} .coach-timer-label{text-align:center;color:var(--muted);font-size:13px} .coach-chords{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0} .coach-chord{background:var(--bg2);border:1px solid var(--line);border-radius:11px;min-width:0;padding:6px;display:grid;justify-items:center} .coach-chord svg{width:100%;max-width:150px;height:auto;display:block} .coach-pattern{background:var(--bg2);border-radius:9px;padding:8px 7px;margin:9px 0;text-align:center;font-variant-numeric:tabular-nums} .coach-beats{display:grid;grid-template-columns:repeat(8,1fr);font-size:11px;color:var(--muted);text-align:center} .coach-beats b{display:block;font-size:20px;color:var(--teal);line-height:1.3} .coach-guide{font-size:14px;color:var(--text);margin:8px 0;white-space:pre-line;overflow-wrap:anywhere} .coach-label{display:block;font-size:13px;font-weight:650;margin:13px 0 5px;color:var(--muted)} .coach-form input[type=number],.coach-form select,.coach-form textarea{min-height:44px;background:var(--bg2);border:1px solid var(--line2);color:var(--text);border-radius:9px;padding:9px;max-width:100%;width:100%;font-size:16px} .coach-form textarea{min-height:60px;resize:vertical} .coach-count{display:flex;align-items:center;gap:8px} .coach-count input{min-width:0;text-align:center;font-variant-numeric:tabular-nums;font-size:23px!important;font-weight:700} .coach-count button{min-width:44px;flex:0 0 auto} .coach-radio{display:flex;flex-wrap:wrap;gap:7px} .coach-radio label{flex:1 1 75px;display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:6px;border:1px solid var(--line2);border-radius:9px;font-size:13px} .coach-radio label:has(input:checked){background:var(--teal-d);border-color:var(--teal)} .coach-radio input,.coach-check input{accent-color:var(--teal)} .coach-check{font-size:13px;display:flex;gap:8px;align-items:center;margin:8px 0;min-height:35px} .coach-grade{padding:11px 13px;border-radius:9px;background:var(--bg2);border:1px solid var(--line);margin-top:12px;font-size:14px} .coach-grade strong{display:block;font-size:18px} .coach-grade.good strong{color:var(--teal)} .coach-grade.warn strong{color:var(--amber)} .coach-grade.bad strong{color:var(--red)} .coach-error{color:var(--red);font-size:13px;margin-top:5px} .coach-progress-card{padding:12px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;margin:9px 0} .coach-pips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0} .coach-pips span{border:1px solid var(--line2);border-radius:7px;background:var(--card);color:var(--muted);text-align:center;padding:6px;font-size:11px} .coach-pips span.on{color:var(--teal);border-color:#3e867d;background:var(--teal-d)} .coach-pips span.due{color:var(--amber);border-color:#937840} .coach-trend{display:flex;align-items:end;gap:4px;height:45px;margin:7px 0} .coach-trend span{flex:1;max-width:27px;min-height:3px;border-radius:3px 3px 0 0;background:var(--teal)} .coach-trend span.bad{background:var(--amber)} .coach-nav{position:fixed;bottom:0;left:0;right:0;z-index:40;display:flex;justify-content:center;background:#131b1ff5;border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)} .coach-nav button{max-width:126px;flex:1;background:none;color:var(--muted);border:0;border-radius:9px;font-size:11px;min-height:50px;display:grid;justify-items:center;align-content:center;gap:2px} .coach-nav button.active{color:var(--teal);background:var(--teal-d)} .coach-nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round} .coach-legacy-note{font-size:13px;padding:10px;background:var(--teal-d);border-radius:9px;color:var(--muted);margin:8px 0} #clearLog[hidden]{display:none!important} .coach-small{font-size:12px;color:var(--muted)} .coach-summary{font-size:14px;font-weight:600;color:var(--text)} .coach-details{margin:10px 0;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--bg2)} .coach-details summary{cursor:pointer;color:var(--muted);font-size:13px;list-style:revert;padding:2px 0;display:list-item} .coach-details p{margin-top:6px} #todayDetails>summary{display:none} #todayDetails{background:transparent;border:0} #todayDetails>.det-body{padding:0} @media(max-width:360px){.wrap{padding:0 10px}.coach-card,.coach-hero{padding:12px}.coach-count{gap:5px}.coach-count button{min-width:38px;padding:8px}.coach-metric b{font-size:19px}.coach-nav button{font-size:10px}} @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><h1>Guitar Trainer</h1></header>
+  <header id="appHeader"><div><h1>Guitar Trainer <span class="coach-version">6</span></h1><p class="coach-kicker">Precision · Rhythm · Retention</p></div><button id="coachSettings" class="coach-icon" type="button" aria-label="Open weekly plan">Plan</button></header>
 
   <div class="streakbar">
     <div class="streakbox green"><div class="num" id="stStreak">0</div><div class="lbl">day streak</div></div>
@@ -418,12 +422,12 @@ details[open] summary .chev{transform:rotate(180deg)}
     </div>
   </details>
 
-  <details open>
+  <details id="warmupDetails">
     <summary>Warm-up <span class="chev">&#9660;</span></summary>
     <div class="det-body" id="warmup"></div>
   </details>
 
-  <details id="keysDetails" open>
+  <details id="keysDetails">
     <summary>Keys <span class="chev">&#9660;</span></summary>
     <div class="det-body"><div id="keysLock" class="lockbanner"></div><div id="keys"></div></div>
   </details>
@@ -440,12 +444,12 @@ details[open] summary .chev{transform:rotate(180deg)}
     </div>
   </details>
 
-  <details>
+  <details id="progressDetails">
     <summary>Progress <span class="chev">&#9660;</span></summary>
     <div class="det-body"><div id="weekBody" class="weekwrap"></div></div>
   </details>
 
-  <details>
+  <details id="historyDetails">
     <summary>Practice log <span class="chev">&#9660;</span></summary>
     <div class="det-body">
       <div class="logtabs">
@@ -457,13 +461,13 @@ details[open] summary .chev{transform:rotate(180deg)}
         <button class="ioBtn" id="exportText">Export summary</button>
         <button class="ioBtn" id="importBtn">Import backup</button>
         <input type="file" id="importFile" accept="application/json,.json" style="display:none">
-        <button class="clearbtn" id="clearLog" style="margin-left:auto;align-self:center">clear all</button>
+        <button class="clearbtn" id="clearLog" hidden>clear all</button>
       </div>
       <div id="logBody"></div>
     </div>
   </details>
 
-  <p class="foot">Chords clean &rarr; switches clean &rarr; then strum. Trust the gates.</p>
+  <p class="foot">Practice to acquire · repeat to consolidate · test to retain</p>
 </div>
 <script>
 "use strict";
@@ -607,7 +611,7 @@ function enginesUnlocked(keyId){
 function todayKey(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
 function ydayKey(){var d=new Date(Date.now()-86400000);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
 var STREAK_SEC=600;
-function timedSecsToday(){var tk=todayKey(),sec=0;state.log.forEach(function(e){if(e.dayKey===tk&&(e.type==="warmup"||e.type==="pair"||e.type==="engine"||e.type==="sprint"||e.type==="song"))sec+=e.secs||0;});return sec;}
+function timedSecsToday(){var tk=todayKey(),sec=0;state.log.forEach(function(e){if(e.dayKey===tk&&(e.type==="warmup"||e.type==="pair"||e.type==="engine"||e.type==="sprint"||e.type==="song"||e.type==="ear"||e.type==="theory"||e.type==="corrective"||e.type==="chord-drill"))sec+=e.secs||0;});return sec;}
 function markPracticedToday(){
   var tk=todayKey();
   if(state.lastDay===tk)return; // already counted today
@@ -819,8 +823,8 @@ function renderLog(){
       h+='<div class="logday-body">';
       if(gains.length){h+='<div class="logday-gains">Advanced: '+gains.join(", ")+'</div>';}
       g.items.forEach(function(e){
-        var head=e.head||"",meta=e.meta||"";
-        h+='<div class="logrow"><span class="k"><span class="type">'+e.time+" \u00b7 "+(TYPE_LABEL[e.type]||"")+'</span>'+head+'</span><span class="m">'+meta+'</span></div>';
+        var head=escapeHtml(String(e.head||"")),meta=escapeHtml(String(e.meta||""));
+        h+='<div class="logrow"><span class="k"><span class="type">'+escapeHtml(String(e.time||""))+" \u00b7 "+(TYPE_LABEL[e.type]||"")+'</span>'+head+'</span><span class="m">'+meta+'</span></div>';
       });
       h+='</div>';
     }
@@ -2124,7 +2128,7 @@ function downloadFile(filename,content,mime,addBom){
 function stamp(){var d=new Date();return d.getFullYear()+(""+(d.getMonth()+1)).padStart(2,"0")+(""+d.getDate()).padStart(2,"0");}
 function exportBackup(){
   state.lastBackup=Date.now();save();renderToday();
-  var payload={app:"guitar-trainer",version:5,exported:new Date().toISOString(),state:state};
+  var payload={app:"guitar-trainer",version:6,exported:new Date().toISOString(),state:state};
   downloadFile("guitar-trainer-backup-"+stamp()+".json",JSON.stringify(payload,null,2),"application/json");
 }
 function asciiMeta(m){
@@ -2333,6 +2337,553 @@ document.getElementById("planFile").onchange=function(){
   rd.onerror=function(){flashToast("Plan not loaded","The file could not be read.");};
   rd.readAsText(f);
 };
+
+/* ========================================================================
+ * Guitar Trainer v6 — Consolidation & Retention System (CRS).
+ * Append-only migration: existing log rows, unlocked keys and bests preserved.
+ * The legacy screens remain available for extras, but cannot bypass CRS gates.
+ * ======================================================================== */
+var CRS_START='2026-12-04', CRS_PILOT_END='2026-12-06', CRS_DAY_MS=86400000;
+var CRS_PILOT={"v":2,"id":"pilot-2026-12-04","weekOf":"2026-12-04","until":"2026-12-06","note":"Three-day pilot. No increases before Dec 7. Record exact mistakes; play relaxed. Two interleaved L2 sessions per A pair, daily correction, G/D maintenance, songs and ear training. Export Sunday after practice. Retention starts only when the 3+1 criteria are met.","baseline":{"A|A→D":60,"A|D→E":50,"A|E→Dm":44,"A|Dm→A":40},"days":{"2026-12-04":{"normal":[{"id":"wu0","block":"warmup","type":"warmup","seconds":120,"drill":0},{"id":"wu-ninja","block":"warmup","type":"warmup","seconds":120,"drill":2},{"id":"wu-rub4","block":"warmup","type":"warmup","seconds":120,"drill":4},{"id":"wu-rub5","block":"warmup","type":"warmup","seconds":120,"drill":5},{"id":"wu8","block":"warmup","type":"warmup","seconds":180,"drill":8},{"id":"wu9","block":"warmup","type":"warmup","seconds":180,"drill":9},{"id":"wu-barre","block":"warmup","type":"warmup","seconds":120,"drill":"barre"},{"id":"A-0-1","block":"switches","type":"pair","seconds":180,"key":"A","pair":"A→D","level":2,"purpose":"consolidate"},{"id":"A-1-1","block":"switches","type":"pair","seconds":180,"key":"A","pair":"D→E","level":2,"purpose":"consolidate"},{"id":"A-2-1","block":"switches","type":"pair","seconds":180,"key":"A","pair":"E→Dm","level":2,"purpose":"consolidate"},{"id":"A-3-1","block":"switches","type":"pair","seconds":180,"key":"A","pair":"Dm→A","level":2,"purpose":"consolidate"},{"id":"A-0-2","block":"switches","type":"pair","seconds":180,"key":"A","pair":"A→D","level":2,"purpose":"consolidate"},{"id":"A-1-2","block":"switches","type":"pair","seconds":180,"key":"A","pair":"D→E","level":2,"purpose":"consolidate"},{"id":"A-2-2","block":"switches","type":"pair","seconds":180,"key":"A","pair":"E→Dm","level":2,"purpose":"consolidate"},{"id":"A-3-2","block":"switches","type":"pair","seconds":180,"key":"A","pair":"Dm→A","level":2,"purpose":"consolidate"},{"id":"correction-1","block":"correction","type":"corrective","seconds":180,"slot":1},{"id":"correction-2","block":"correction","type":"corrective","seconds":180,"slot":2},{"id":"maint-p0","block":"maintenance","type":"pair","seconds":120,"key":"G","pair":"G→C","level":2,"purpose":"maintenance"},{"id":"maint-p1","block":"maintenance","type":"pair","seconds":120,"key":"G","pair":"Em→G","level":2,"purpose":"maintenance"},{"id":"maint-e","block":"maintenance","type":"engine","seconds":120,"key":"G","engine":7},{"id":"song-1","block":"repertoire","type":"song","seconds":360,"song":"Way Maker","focus":"Play to a steady pulse. Continue through small mistakes. Work in sections if needed."},{"id":"song-2","block":"repertoire","type":"song","seconds":360,"song":"Way Maker","focus":"Play to a steady pulse. Continue through small mistakes. Work in sections if needed."},{"id":"ear-main","block":"ear","type":"ear","seconds":360,"title":"Beat recognition","focus":"Listen to a worship song you know. Tap the steady pulse, count bars of four, identify beat 1, and note where the chord changes."}],"short":[{"id":"wu0","block":"warmup","type":"warmup","seconds":120,"drill":0},{"id":"wu-ninja","block":"warmup","type":"warmup","seconds":120,"drill":2},{"id":"wu8","block":"warmup","type":"warmup","seconds":180,"drill":8},{"id":"wu9","block":"warmup","type":"warmup","seconds":180,"drill":9},{"id":"A-2-1","block":"switches","type":"pair","seconds":180,"key":"A","pair":"E→Dm","level":2,"purpose":"consolidate"},{"id":"A-3-1","block":"switches","type":"pair","seconds":180,"key":"A","pair":"Dm→A","level":2,"purpose":"consolidate"},{"id":"A-2-2","block":"switches","type":"pair","seconds":180,"key":"A","pair":"E→Dm","level":2,"purpose":"consolidate"},{"id":"A-3-2","block":"switches","type":"pair","seconds":180,"key":"A","pair":"Dm→A","level":2,"purpose":"consolidate"},{"id":"correction-1","block":"correction","type":"corrective","seconds":180,"slot":1},{"id":"song-short","block":"repertoire","type":"song","seconds":180,"song":"Way Maker","focus":"One focused section; keep a steady pulse."},{"id":"ear-short","block":"ear","type":"ear","seconds":120,"title":"Beat recognition","focus":"Listen to a worship song you know. Tap the steady pulse, count bars of four, identify beat 1, and note where the chord changes."}],"rest":[{"id":"rest-ear","block":"ear","type":"ear","seconds":300,"title":"Listening and beat recognition","focus":"Listen to a familiar worship song. Count the pulse aloud or silently; no guitar or hand strain."},{"id":"rest-theory","block":"ear","type":"theory","seconds":300,"title":"Mental fretboard and harmony","focus":"Mentally name the notes and I–IV–V chords in G, D or A. Use your existing drawing, no fretting or hand-loading exercise."}]},"2026-12-05":{"normal":[{"id":"wu0","block":"warmup","type":"warmup","seconds":120,"drill":0},{"id":"wu-ninja","block":"warmup","type":"warmup","seconds":120,"drill":3},{"id":"wu-rub6","block":"warmup","type":"warmup","seconds":120,"drill":6},{"id":"wu-rub7","block":"warmup","type":"warmup","seconds":120,"drill":7},{"id":"wu8","block":"warmup","type":"warmup","seconds":180,"drill":8},{"id":"wu9","block":"warmup","type":"warmup","seconds":180,"drill":9},{"id":"wu-barre","block":"warmup","type":"warmup","seconds":120,"drill":"barre"},{"id":"A-0-1","block":"switches","type":"pair","seconds":180,"key":"A","pair":"A→D","level":2,"purpose":"consolidate"},{"id":"A-1-1","block":"switches","type":"pair","seconds":180,"key":"A","pair":"D→E","level":2,"purpose":"consolidate"},{"id":"A-2-1","block":"switches","type":"pair","seconds":180,"key":"A","pair":"E→Dm","level":2,"purpose":"consolidate"},{"id":"A-3-1","block":"switches","type":"pair","seconds":180,"key":"A","pair":"Dm→A","level":2,"purpose":"consolidate"},{"id":"A-0-2","block":"switches","type":"pair","seconds":180,"key":"A","pair":"A→D","level":2,"purpose":"consolidate"},{"id":"A-1-2","block":"switches","type":"pair","seconds":180,"key":"A","pair":"D→E","level":2,"purpose":"consolidate"},{"id":"A-2-2","block":"switches","type":"pair","seconds":180,"key":"A","pair":"E→Dm","level":2,"purpose":"consolidate"},{"id":"A-3-2","block":"switches","type":"pair","seconds":180,"key":"A","pair":"Dm→A","level":2,"purpose":"consolidate"},{"id":"correction-1","block":"correction","type":"corrective","seconds":180,"slot":1},{"id":"correction-2","block":"correction","type":"corrective","seconds":180,"slot":2},{"id":"maint-p0","block":"maintenance","type":"pair","seconds":120,"key":"D","pair":"G→A","level":2,"purpose":"maintenance"},{"id":"maint-p1","block":"maintenance","type":"pair","seconds":120,"key":"D","pair":"Em→D","level":2,"purpose":"maintenance"},{"id":"maint-e","block":"maintenance","type":"engine","seconds":120,"key":"D","engine":6},{"id":"song-1","block":"repertoire","type":"song","seconds":360,"song":"Broken Vessels (Amazing Grace)","focus":"Play to a steady pulse. Continue through small mistakes. Work in sections if needed."},{"id":"song-2","block":"repertoire","type":"song","seconds":360,"song":"Broken Vessels (Amazing Grace)","focus":"Play to a steady pulse. Continue through small mistakes. Work in sections if needed."},{"id":"ear-main","block":"ear","type":"ear","seconds":360,"title":"Chord recognition","focus":"Listen to a familiar worship song. Hum the bass movement and identify I, IV or V where possible. Verify against your chart afterwards."}],"short":[{"id":"wu0","block":"warmup","type":"warmup","seconds":120,"drill":0},{"id":"wu-ninja","block":"warmup","type":"warmup","seconds":120,"drill":3},{"id":"wu8","block":"warmup","type":"warmup","seconds":180,"drill":8},{"id":"wu9","block":"warmup","type":"warmup","seconds":180,"drill":9},{"id":"A-2-1","block":"switches","type":"pair","seconds":180,"key":"A","pair":"E→Dm","level":2,"purpose":"consolidate"},{"id":"A-3-1","block":"switches","type":"pair","seconds":180,"key":"A","pair":"Dm→A","level":2,"purpose":"consolidate"},{"id":"A-2-2","block":"switches","type":"pair","seconds":180,"key":"A","pair":"E→Dm","level":2,"purpose":"consolidate"},{"id":"A-3-2","block":"switches","type":"pair","seconds":180,"key":"A","pair":"Dm→A","level":2,"purpose":"consolidate"},{"id":"correction-1","block":"correction","type":"corrective","seconds":180,"slot":1},{"id":"song-short","block":"repertoire","type":"song","seconds":180,"song":"Broken Vessels (Amazing Grace)","focus":"One focused section; keep a steady pulse."},{"id":"ear-short","block":"ear","type":"ear","seconds":120,"title":"Chord recognition","focus":"Listen to a familiar worship song. Hum the bass movement and identify I, IV or V where possible. Verify against your chart afterwards."}],"rest":[{"id":"rest-ear","block":"ear","type":"ear","seconds":300,"title":"Listening and beat recognition","focus":"Listen to a familiar worship song. Count the pulse aloud or silently; no guitar or hand strain."},{"id":"rest-theory","block":"ear","type":"theory","seconds":300,"title":"Mental fretboard and harmony","focus":"Mentally name the notes and I–IV–V chords in G, D or A. Use your existing drawing, no fretting or hand-loading exercise."}]},"2026-12-06":{"normal":[{"id":"wu0","block":"warmup","type":"warmup","seconds":120,"drill":0},{"id":"wu-ninja","block":"warmup","type":"warmup","seconds":120,"drill":1},{"id":"wu-rub4","block":"warmup","type":"warmup","seconds":120,"drill":4},{"id":"wu-rub5","block":"warmup","type":"warmup","seconds":120,"drill":5},{"id":"wu8","block":"warmup","type":"warmup","seconds":180,"drill":8},{"id":"wu9","block":"warmup","type":"warmup","seconds":180,"drill":9},{"id":"wu-barre","block":"warmup","type":"warmup","seconds":120,"drill":"barre"},{"id":"A-0-1","block":"switches","type":"pair","seconds":180,"key":"A","pair":"A→D","level":2,"purpose":"consolidate"},{"id":"A-1-1","block":"switches","type":"pair","seconds":180,"key":"A","pair":"D→E","level":2,"purpose":"consolidate"},{"id":"A-2-1","block":"switches","type":"pair","seconds":180,"key":"A","pair":"E→Dm","level":2,"purpose":"consolidate"},{"id":"A-3-1","block":"switches","type":"pair","seconds":180,"key":"A","pair":"Dm→A","level":2,"purpose":"consolidate"},{"id":"A-0-2","block":"switches","type":"pair","seconds":180,"key":"A","pair":"A→D","level":2,"purpose":"consolidate"},{"id":"A-1-2","block":"switches","type":"pair","seconds":180,"key":"A","pair":"D→E","level":2,"purpose":"consolidate"},{"id":"A-2-2","block":"switches","type":"pair","seconds":180,"key":"A","pair":"E→Dm","level":2,"purpose":"consolidate"},{"id":"A-3-2","block":"switches","type":"pair","seconds":180,"key":"A","pair":"Dm→A","level":2,"purpose":"consolidate"},{"id":"correction-1","block":"correction","type":"corrective","seconds":180,"slot":1},{"id":"correction-2","block":"correction","type":"corrective","seconds":180,"slot":2},{"id":"maint-p0","block":"maintenance","type":"pair","seconds":120,"key":"G","pair":"G→C","level":2,"purpose":"maintenance"},{"id":"maint-p1","block":"maintenance","type":"pair","seconds":120,"key":"G","pair":"Em→G","level":2,"purpose":"maintenance"},{"id":"maint-e","block":"maintenance","type":"engine","seconds":120,"key":"G","engine":7},{"id":"song-1","block":"repertoire","type":"song","seconds":360,"song":"Lord I lift your name on High","focus":"Play to a steady pulse. Continue through small mistakes. Work in sections if needed."},{"id":"song-2","block":"repertoire","type":"song","seconds":360,"song":"Lord I lift your name on High","focus":"Play to a steady pulse. Continue through small mistakes. Work in sections if needed."},{"id":"ear-main","block":"ear","type":"ear","seconds":360,"title":"Solfege","focus":"Sing do–re–mi–fa–sol–la–ti–do slowly, then do–mi–sol and sol–ti–re. Use a comfortable pitch. Listen for the tonic."}],"short":[{"id":"wu0","block":"warmup","type":"warmup","seconds":120,"drill":0},{"id":"wu-ninja","block":"warmup","type":"warmup","seconds":120,"drill":1},{"id":"wu8","block":"warmup","type":"warmup","seconds":180,"drill":8},{"id":"wu9","block":"warmup","type":"warmup","seconds":180,"drill":9},{"id":"A-2-1","block":"switches","type":"pair","seconds":180,"key":"A","pair":"E→Dm","level":2,"purpose":"consolidate"},{"id":"A-3-1","block":"switches","type":"pair","seconds":180,"key":"A","pair":"Dm→A","level":2,"purpose":"consolidate"},{"id":"A-2-2","block":"switches","type":"pair","seconds":180,"key":"A","pair":"E→Dm","level":2,"purpose":"consolidate"},{"id":"A-3-2","block":"switches","type":"pair","seconds":180,"key":"A","pair":"Dm→A","level":2,"purpose":"consolidate"},{"id":"correction-1","block":"correction","type":"corrective","seconds":180,"slot":1},{"id":"song-short","block":"repertoire","type":"song","seconds":180,"song":"Lord I lift your name on High","focus":"One focused section; keep a steady pulse."},{"id":"ear-short","block":"ear","type":"ear","seconds":120,"title":"Solfege","focus":"Sing do–re–mi–fa–sol–la–ti–do slowly, then do–mi–sol and sol–ti–re. Use a comfortable pitch. Listen for the tonic."}],"rest":[{"id":"rest-ear","block":"ear","type":"ear","seconds":300,"title":"Listening and beat recognition","focus":"Listen to a familiar worship song. Count the pulse aloud or silently; no guitar or hand strain."},{"id":"rest-theory","block":"ear","type":"theory","seconds":300,"title":"Mental fretboard and harmony","focus":"Mentally name the notes and I–IV–V chords in G, D or A. Use your existing drawing, no fretting or hand-loading exercise."}]}}};
+var CRS_BLOCKS=[['warmup','Warm-up & technique'],['switches','Chord consolidation'],['correction','Corrective technique'],['maintenance','G / D maintenance'],['repertoire','Repertoire'],['ear','Ear training & theory']];
+var CRS_CAUSES=[['','Select main difficulty'],['none','None'],['timing','Late chord change / timing'],['fretting','Buzzing or muted strings'],['strumming','Strumming / picking error'],['wrong','Wrong chord or note'],['mixed','Mixed mistakes'],['unknown','Lost count / unsure']];
+var CRS_BASE=CRS_PILOT.baseline;
+var coachLegacy={renderToday:renderToday,renderLocks:renderLocks,renderWarmup:renderWarmup,renderKeys:renderKeys,renderSongs:renderSongs,renderWeek:renderWeek,dayStatus:dayStatus,lockReasonFor:lockReasonFor,computeNext:computeNext,timerTarget:timerTarget,pairTarget:pairTarget,engTarget:engTarget,enginesUnlocked:enginesUnlocked,startTimerById:startTimerById,pauseTimer:pauseTimer,bpmLocked:bpmLocked,syncPending:syncPending,timerHumanName:timerHumanName,renderPlanBox:renderPlanBox,parsePlan:parsePlan,returnToToday:returnToToday};
+var coachRunInterval=null,coachTickAt=0,coachPersistAt=0,coachCountLeft=0,coachDraft=null,coachExtraDraft={},coachUIReady=false;
+function crCopy(x){return JSON.parse(JSON.stringify(x));}
+function crEsc(x){return escapeHtml(String(x==null?'':x)).replace(/'/g,'&#39;');}
+function crISO(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function crDateKey(d){d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function crDateOfISO(s){var p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]);}
+function crValidDate(s){return typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&crISO(crDateOfISO(s))===s;}
+function crClampBpm(n){return Math.max(30,Math.min(250,Math.round(Number(n)||45)));}
+function crPairKey(k,p){return k+'|'+p;}
+function crIsPairKey(key){var x=key.split('|');return x.length===2&&state.pairs[x[0]]&&state.pairs[x[0]][x[1]];}
+function crActive(){return state.coach&&state.coach.active||null;}
+function crEnabled(){return crISO()>=CRS_START||!!crActive();}
+function crNewPair(bpm){return {working:crClampBpm(bpm),stable:null,stableStatus:'unverified',stableHistory:[],days:[],daily:{},failDays:[],maintenanceFailDays:[],lastTargetedAt:0,pending:null,retentionDue:false,retentionDoneDay:null,blockedDay:null,cycleStart:null,retentionHistory:[],adjustments:[],lastDecision:'Baseline not yet verified',baselineApplied:false};}
+function crEnsure(){
+  var c=state.coach;
+  if(!c||c.version!==1||!c.pairs||!Array.isArray(c.unlockedKeys)){c=state.coach={version:1,pairs:{},unlockedKeys:[],plan:null,planHistory:[],active:null,painDay:null,baselineApplied:{},lastMode:null};}
+  if(!Array.isArray(c.planHistory))c.planHistory=[];
+  if(!c.baselineApplied||typeof c.baselineApplied!=='object')c.baselineApplied={};
+  KEYS.forEach(function(k){
+    if(coachLegacy.enginesUnlocked(k.id)&&c.unlockedKeys.indexOf(k.id)<0)c.unlockedKeys.push(k.id);
+    pairsForKey(k).forEach(function(p){var key=crPairKey(k.id,p),pd=state.pairs[k.id][p];if(!c.pairs[key]||!Number.isFinite(c.pairs[key].working))c.pairs[key]=crNewPair(pd.curBpm);});
+  });
+  if(!c.plan)c.plan=crCopy(CRS_PILOT);
+  return c;
+}
+function crPair(k,p){return crEnsure().pairs[crPairKey(k,p)];}
+function crPlan(){var c=crEnsure(),day=crISO(),ps=[c.plan].concat((c.planHistory||[]).slice().reverse());return ps.find(function(p){return p&&p.v===2&&day>=p.weekOf&&day<=p.until&&p.days&&p.days[day];})||null;}
+function crMode(){return state.coach&&state.coach.painDay===crISO()?'rest':dayMode();}
+function crApplyBaseline(p){
+  if(!p||!p.baseline||crEnsure().baselineApplied[p.id])return;
+  Object.keys(p.baseline).forEach(function(key){
+    var c=state.coach.pairs[key];if(!c)return;
+    // A baseline is an initialization, not an every-week reset. Never override an existing CRS cycle.
+    if(!c.baselineApplied&&!c.cycleStart&&c.stable==null){c.working=crClampBpm(p.baseline[key]);c.baselineApplied=true;c.lastDecision='Coach baseline — not yet verified';}
+  });
+  state.coach.baselineApplied[p.id]=true;save();
+}
+function crRoll(c,day){
+  if(c.pending&&day>c.pending.after){
+    var q=c.pending;c.pending=null;c.working=crClampBpm(q.bpm);c.days=[];c.daily={};c.failDays=[];c.maintenanceFailDays=[];c.retentionDue=false;c.retentionDoneDay=null;c.blockedDay=null;c.cycleStart=day;c.lastDecision=q.reason;
+    c.adjustments.push({day:day,bpm:c.working,reason:q.reason});
+  }
+  // Keep only recent day records. Original evidence remains in the session log.
+  var cut=crISO(new Date(crDateOfISO(day).getTime()-35*CRS_DAY_MS));Object.keys(c.daily).forEach(function(d){if(d<cut)delete c.daily[d];});
+}
+function crPrepare(){var c=crEnsure(),p=crPlan();if(crISO()>=CRS_START)crApplyBaseline(p||CRS_PILOT);Object.keys(c.pairs).forEach(function(key){crRoll(c.pairs[key],crISO());});}
+function crGrade(n,hand,lost,seconds,kind){
+  var max=seconds<180&&kind!=='warmup'?2:3;
+  if(hand==='pain')return {code:'pain',label:'Stop for pain',qualifies:false,legacy:'half',max:max};
+  if(lost)return {code:'unknown',label:'Count unknown',qualifies:false,legacy:'half',max:max};
+  if(!Number.isInteger(n)||n<0||['relaxed','tense','pain'].indexOf(hand)<0)return {code:'pending',label:'Enter result',qualifies:false,legacy:'half',max:max};
+  if(hand==='pain')return {code:'pain',label:'Stop for pain',qualifies:false,legacy:'half',max:max};
+  var code=n===0?'clean':n<=max?'mostly':n<=6?'correction':'unstable';
+  var qualifies=(n<=max&&hand==='relaxed');
+  return {code:code,label:code==='clean'?'Clean':code==='mostly'?'Mostly clean':code==='correction'?'Needs correction':'Unstable',qualifies:qualifies,legacy:qualifies?'clean':n>6?'sloppy':'half',max:max};
+}
+function crDay(c,day){if(!c.daily[day])c.daily[day]={attempts:[],maintenance:[],retention:null,qualified:false,corrected:false};return c.daily[day];}
+function crRetReady(c,now){return c.retentionDue&&c.days.length>=3&&c.lastTargetedAt>0&&now-c.lastTargetedAt>=CRS_DAY_MS;}
+function crFailure(c,day){
+  if(c.failDays.indexOf(day)<0)c.failDays.push(day);
+  if(c.failDays.length<2||c.pending)return;
+  var next=Math.max(30,c.working-2);
+  if(c.stable!=null&&c.working>c.stable&&c.stableStatus==='verified')next=Math.max(next,c.stable);
+  if(c.stable!=null&&c.working<=c.stable)c.stableStatus='revalidate';
+  if(next<c.working){c.pending={bpm:next,after:day,reason:'Corrective reset after difficulty on two practice days'};c.lastDecision='Next practice day: '+next+' BPM; diagnose before retesting';c.blockedDay=day;}
+  else {c.lastDecision='At minimum tempo — technical review needed';c.blockedDay=day;}
+}
+function crUpdatePair(t,grade,n,hand,ts,day){
+  var c=crPair(t.key,t.pair),pd=state.pairs[t.key][t.pair],priorTargeted=t.priorTargetedAt!=null?t.priorTargetedAt:c.lastTargetedAt;
+  crRoll(c,day);if(!c.cycleStart)c.cycleStart=day;
+  c.lastTargetedAt=Math.max(c.lastTargetedAt||0,ts);
+  if(t.interrupted){grade=Object.assign({},grade,{qualifies:false,code:'interrupted',label:'Interrupted — no test credit',legacy:'half'});}
+  var dr=crDay(c,day),out={credit:false,decision:'Logged — no consolidation credit',retention:false,qualifiedDay:false};
+  // Corrective drills and extras never add qualifying attempts or award gates.
+  if(t.type==='corrective'||t.purpose==='extra'||t.purpose==='reinforcement'){if(t.type==='corrective')dr.corrected=true;out.decision=t.type==='corrective'?'Corrective drill completed; no progression credit':'Reinforcement only; no progression credit';return out;}
+  if(t.level!==2||t.bpm!==c.working){out.decision='Different BPM/pattern; no L2 consolidation credit';return out;}
+  if(hand==='pain'){out.decision='Recovery required';return out;}
+  if(t.purpose==='maintenance'||t.seconds<180){
+    dr.maintenance.push({bpm:t.bpm,qualified:grade.qualifies,mistakes:n,hand:hand});
+    // Maintenance is evidence, not a substitute for the 3-minute qualification.
+    if(!grade.qualifies){if(c.maintenanceFailDays.indexOf(day)<0)c.maintenanceFailDays.push(day);if(c.maintenanceFailDays.length>=2){if(c.stable!=null&&c.working<=c.stable)c.stableStatus='revalidate';c.lastDecision='Maintenance difficulty across days — coach review';}}
+    else if(!dr.maintenance.some(function(a){return !a.qualified;}))c.maintenanceFailDays=[];
+    out.decision=grade.qualifies?'Maintenance clean; no 3-minute consolidation credit':'Maintenance needs review; no automatic promotion';return out;
+  }
+  if(t.purpose==='retention'){
+    // Recheck eligibility against the prior targeted timestamp, not the test's own completion time.
+    var eligible=c.retentionDue&&c.days.length>=3&&priorTargeted>0&&Number.isFinite(t.testStartedAt)&&t.testStartedAt-priorTargeted>=CRS_DAY_MS&&c.retentionDoneDay!==day;
+    if(!eligible){out.decision='Retention interval not verified; no credit';return out;}
+    dr.retention={passed:grade.qualifies,ts:ts,mistakes:n};c.retentionDoneDay=day;c.retentionDue=false;
+    c.retentionHistory.push({day:day,bpm:t.bpm,passed:grade.qualifies,mistakes:n,ts:ts,restMs:t.testStartedAt-priorTargeted});
+    if(grade.qualifies){
+      c.stable=c.working;c.stableStatus='verified';c.stableHistory.push({day:day,bpm:c.stable,ts:ts});c.failDays=[];c.maintenanceFailDays=[];
+      pd.bestPassed=Math.max(pd.bestPassed||0,c.stable);pd.curBpm=t.bpm;pd.curLevel=2;pd.lastLevel=2;
+      if(c.working<250)c.pending={bpm:c.working+1,after:day,reason:'Retention passed — +1 BPM trial'};
+      out.credit=true;out.retention=true;out.decision='Retention passed: '+c.stable+' BPM stable. '+(c.pending?'Next practice day +1 BPM.':'Maximum BPM reached.');
+      c.lastDecision=out.decision;if(coachLegacy.enginesUnlocked(t.key)&&state.coach.unlockedKeys.indexOf(t.key)<0)state.coach.unlockedKeys.push(t.key);
+    }else{
+      // Rebuild one qualifying day; earlier valid days stay credited.
+      c.days=c.days.slice(0,2);c.blockedDay=day;c.lastDecision='Retention not passed — rebuild one qualifying day';crFailure(c,day);out.decision=c.lastDecision;
+    }
+    return out;
+  }
+  // Only the first TWO scheduled, full-length tests at this BPM count per date.
+  if(t.purpose!=='consolidate'||c.blockedDay===day||c.pending||c.retentionDue||dr.attempts.length>=2){return out;}
+  dr.attempts.push({qualified:grade.qualifies,mistakes:n,hand:hand,ts:ts});
+  if(!grade.qualifies){
+    if(grade.code==='unstable'||hand==='tense')c.blockedDay=day;
+    crFailure(c,day);out.decision=grade.code==='unstable'?'Unstable — no further timed tests today':hand==='tense'?'Tension — correct movement before more testing':c.pending?c.lastDecision:'Hold BPM and diagnose';
+  }else{out.credit=true;out.decision='Qualifying session '+dr.attempts.filter(function(a){return a.qualified;}).length+'/2 today';}
+  if(dr.attempts.length===2&&dr.attempts.every(function(a){return a.qualified;})&&c.days.indexOf(day)<0){
+    c.days.push(day);c.days=c.days.slice(-3);dr.qualified=true;c.failDays=[];out.qualifiedDay=true;
+    if(c.days.length>=3){c.retentionDue=true;out.decision='3 qualifying days complete — wait at least 24 hours for retention test';}
+    else out.decision='Consolidation day '+c.days.length+'/3 completed';
+  }
+  c.lastDecision=out.decision;pd.curBpm=t.bpm;pd.curLevel=2;pd.lastLevel=2;return out;
+}
+function crTask(id,block,type,seconds,fields){return Object.assign({id:id,block:block,type:type,seconds:seconds},fields||{});}
+function crFallback(day){
+  // Retain the same structured curriculum if a fresh plan is late. No reset of progress.
+  var dow=crDateOfISO(day).getDay(),src=dow===6?'2026-12-05':dow===0?'2026-12-06':dow===2||dow===4?'2026-12-05':'2026-12-04';
+  var modes=crCopy(CRS_PILOT.days[src]);
+  if(dow!==0){var rot=WU_SCHED[dow];if(rot)Object.keys(modes).forEach(function(m){var list=modes[m];list.forEach(function(t){if(t.id==='wu-ninja')t.drill=rot.n[0];});var stamps=list.filter(function(t){return /^wu-rub/.test(t.id);});stamps.forEach(function(t,i){t.drill=rot.r[i];t.id='wu-rub'+rot.r[i];});});}
+  return modes;
+}
+function crRoster(mode){var p=crPlan(),modes=p?p.days[crISO()]:crFallback(crISO());return modes[mode||crMode()]||[];}
+function crSignature(t){return [t.id,t.type,t.seconds,t.key||'',t.pair||'',t.level||'',t.drill==null?'':t.drill,t.engine||'',t.song||'',t.slot||'',t.title||''].join('|');}
+function crDone(t){var dk=todayKey(),sig=crSignature(t);return state.log.some(function(e){return e.dayKey===dk&&e.coachTaskId===t.id&&(!e.coachTaskKey||e.coachTaskKey===sig)&&e.secs>=t.seconds&&e.coachCompleted===true;});}
+function crGuide(){var roster=crRoster(),done=roster.filter(crDone),total=roster.reduce(function(n,t){return n+t.seconds;},0),seconds=done.reduce(function(n,t){return n+t.seconds;},0);return {roster:roster,done:done,total:total,seconds:seconds,complete:done.length===roster.length,next:roster.find(function(t){return !crDone(t);})||null};}
+function crCorrectionFor(t){
+  var key='A',pairs=pairsForKey(KEYS.find(function(k){return k.id===key;})),today=todayKey();
+  var ranked=pairs.map(function(p){var c=crPair(key,p),es=state.log.filter(function(e){return e.dayKey===today&&e.type==='pair'&&e.head==='Key of A · '+p&&e.coachTaskId;});var score=es.reduce(function(a,e){return a+(e.mistakes==null?8:e.mistakes)+(e.hand==='tense'?5:0);},0);return {p:p,c:c,score:score};}).filter(function(x){return !x.c.retentionDue&&!(x.c.retentionDoneDay===crISO()&&x.c.stableStatus==='verified');});
+  ranked.sort(function(a,b){return b.score-a.score||a.c.working-b.c.working||a.p.localeCompare(b.p);});
+  var v=ranked[(t.slot||1)-1];
+  if(!v||v.score===0){return Object.assign({},t,{type:'theory',title:'Technique review (no targeted rehearsal)',focus:'Review your hand motion mentally, then listen to a familiar rhythm. Rest your fretting hand. No chord-pair rehearsal while retention is pending.',substitution:'No correction needed or all target pairs are awaiting retention'});}
+  return Object.assign({},t,{key:key,pair:v.p,level:2,bpm:Math.max(30,v.c.working-2),purpose:'corrective',focus:crCorrectionCue(v.p),title:'Corrective practice · '+v.p});
+}
+function crCorrectionCue(p){
+  if(p==='Dm→A')return 'With your A fingering (2–1–3), the index moves from high e fret 1 to G fret 2; middle from G fret 2 to D fret 2; ring from B fret 3 to B fret 2. No stationary anchor. Keep fingers close and release pressure before moving.';
+  if(p==='A→D')return 'Assuming standard D fingering, keep index lightly on G fret 2; move middle to high e fret 2 and ring to B fret 3. Verify every string.';
+  if(p==='D→E')return 'Assuming standard shapes, guide index along G from fret 2 to fret 1. Move middle to A fret 2 and ring to D fret 2. Release rather than squeeze.';
+  if(p==='E→Dm')return 'Release pressure. Rehearse the coordinated move to Dm: index to high e fret 1, middle to G fret 2, ring to B fret 3. Strum from D only.';
+  return 'Release fretting pressure, keep your fingertips close to the strings, and rehearse the shortest comfortable movement. Check the chord tones individually.';
+}
+function crResolve(raw,now){
+  if(!raw)return null;var t=Object.assign({},raw,{rawSignature:crSignature(raw),planId:crPlan()?crPlan().id:'fallback'}),day=crISO();now=now||Date.now();
+  if(t.type==='warmup'){
+    if(t.drill==='barre'){t.title=SQ_NAME;t.focus='Gentle squeeze and release. Use the side of the index only with comfortable pressure. Stop if pain or skin irritation develops.';t.noMetro=true;t.ungraded=true;}
+    else {var w=WARMUPS[t.drill];t.title=w.name;t.focus=w.desc;t.bpm=t.bpm||lastBpmFor('warmup',w.name)||WU_TARGET[t.drill]||60;if(t.drill===8)t.focus='Rung 1 on G: strings 6–5–4–3–2–1–2–3–4–5–6. One note per beat, relaxed alternate picking; hold the G shape still.';if(t.drill===9)t.focus='Open Em pentatonic: E 0–3, A 0–2, D 0–2, G 0–2, B 0–3, e 0–3; alternate picking, even tone.';}
+  }else if(t.type==='pair'){
+    if(!chordsAllClean(t.key)&&!enginesUnlocked(t.key)){return Object.assign(t,{type:'chord-drill',title:'Chord formation · Key '+t.key,focus:'The chord gate is not clean yet. Check each chord individually, without speed testing. Use Skills to confirm chord shapes when ready.',ungraded:true,noMetro:true,substitution:'Chord gate remains locked'});}
+    var c=crPair(t.key,t.pair);t.bpm=c.working;t.title=t.pair+' · Key '+t.key;t.focus='Maintain the pulse. Alternate the two chords once per beat (as in the previous app): two downstrokes per beat, eight per bar at L2. Count one mistake per failed change; do not double-count its resulting strums.';
+    if(t.level!==2)t.focus='Use the assigned strumming level. No L2 qualification at other patterns.';
+    if(t.purpose==='consolidate'){
+      if(c.pending||c.retentionDoneDay===day){t.purpose='reinforcement';t.focus+=' No new test credit today.';if(c.blockedDay===day){t.type='corrective';t.title='Corrective practice · '+t.pair;t.bpm=Math.max(30,c.working-2);t.focus=crCorrectionCue(t.pair);t.purpose='corrective';}}
+      else if(c.blockedDay===day){t.type='corrective';t.title='Corrective practice · '+t.pair;t.bpm=Math.max(30,c.working-2);t.purpose='corrective';t.focus=crCorrectionCue(t.pair);}
+      else if(c.retentionDue){
+        if(day>c.days[c.days.length-1]&&crRetReady(c,now)){t.purpose='retention';t.title='Retention test · '+t.pair;t.focus='First targeted attempt after at least 24 hours. No rehearsal of this pair before the test. Use the same L2 pattern and timing.';}
+        else {var ready=new Date(c.lastTargetedAt+CRS_DAY_MS);return Object.assign(t,{type:'ear',title:'Retention rest · '+t.pair,focus:'Do not rehearse '+t.pair+' yet. Listen and count the pulse instead. Next test eligible '+ready.toLocaleString()+'.',noMetro:true,ungraded:true,substitution:'24-hour retention interval not yet complete'});}
+      }
+    }
+  }else if(t.type==='corrective'){t=crCorrectionFor(t);}
+  else if(t.type==='engine'){
+    if(!enginesUnlocked(t.key))return Object.assign(t,{type:'theory',title:'Rhythm study · Key '+t.key,focus:'The engine gate is locked. Count the pattern silently and listen for the accents; do not claim a rhythm-engine pass.',noMetro:true,ungraded:true,substitution:'Engine gate locked'});
+    var en=ENGINES[t.engine-1],ed=state.engines[t.key][t.engine];t.title='Key '+t.key+' · E'+en.n+' '+en.name;t.bpm=t.bpm||ed.curBpm;t.sig=en.sig;t.focus=en.pat+(en.note?' · '+en.note:'')+'\nMaintain the groove and steady chord changes.';
+  }else if(t.type==='song'){
+    var song=state.songs.find(function(s){return s.id===t.song||s.name.toLowerCase()===String(t.song).toLowerCase();});
+    t.title=song?song.name:t.song;t.songId=song?song.id:null;t.noMetro=true;t.focus=(t.focus||'Play steadily.')+(song?'\nKey/capo: '+song.key+' · chords: '+song.chords+' · pattern: '+song.strum:'\nSong not in repertoire: use your own chord chart.');
+  }
+  if(t.type==='ear'||t.type==='theory'||t.type==='chord-drill'){t.noMetro=true;t.ungraded=true;}
+  if(t.type==='corrective'){t.noMetro=true;t.ungraded=true;}
+  return t;
+}
+function crCurrent(){crPrepare();var a=crActive();return a?a.task:crResolve(crGuide().next);}
+function crTimedSecs(day){return state.log.reduce(function(s,e){return s+(e.dayKey===day&&['warmup','pair','engine','sprint','song','ear','theory','corrective','chord-drill'].indexOf(e.type)>=0?(Number(e.secs)||0):0);},0);}
+function crRecord(e,ts){
+  var d=new Date(ts),h=d.getHours(),m=d.getMinutes();e.ts=ts;e.dayKey=crDateKey(d);e.date=d.getDate()+' '+MONTHS[d.getMonth()];e.time=(h%12||12)+':'+String(m).padStart(2,'0')+(h>=12?'pm':'am');
+  // A finished pending session is attributed to the date it actually finished, even on reload.
+  var at=state.log.findIndex(function(x){return (x.ts||0)<=ts;});if(at<0)state.log.push(e);else state.log.splice(at,0,e);state.total=(state.total||0)+1;
+  if(crTimedSecs(e.dayKey)>=STREAK_SEC){
+    var prev=new Date(d.getFullYear(),d.getMonth(),d.getDate()-1),pkey=crDateKey(prev);
+    if(state.lastDay!==e.dayKey){var last=state.lastDay?crDateOfISO(state.lastDay.split('-').map(function(x,i){return i?x.padStart(2,'0'):x;}).join('-')):null;
+      if(!last||last.getTime()<=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()){state.streak=state.lastDay===pkey?(state.streak||0)+1:1;state.lastDay=e.dayKey;}
+    }
+  }
+}
+function crCommit(t,draft,ts,uuid,opts){
+  opts=opts||{};if(state.log.some(function(e){return e.coachSessionId===uuid;}))return {duplicate:true};
+  var day=crISO(new Date(ts)),n=t.ungraded?null:draft.lost?null:draft.count,hand=t.ungraded?(draft.hand||'relaxed'):draft.hand;
+  var grade=t.ungraded?{code:'done',label:'Completed',qualifies:false,legacy:'half'}:crGrade(n,hand,draft.lost,t.seconds,t.type);if(t.interrupted&&!t.ungraded)grade=Object.assign({},grade,{qualifies:false,code:'interrupted',label:'Interrupted',legacy:'half'});
+  var e={type:t.type,head:t.title,meta:'',secs:t.seconds,coachSessionId:uuid,coachTaskId:opts.extra?undefined:t.id,coachPlanId:t.planId||(crPlan()?crPlan().id:'fallback'),coachTaskKey:opts.extra?undefined:t.rawSignature,coachCompleted:true,interrupted:!!t.interrupted,coachPurpose:t.purpose||t.type,grade:grade.code,mistakes:n,mistakeCause:t.ungraded?null:draft.cause||'none',hand:hand,qualified:false,lost:draft.lost||undefined,coachNote:draft.note||undefined,substitution:t.substitution||undefined};
+  if(t.bpm)e.bpmVal=t.bpm;
+  var outcome={decision:t.ungraded?'Completed':'Logged — '+grade.label,credit:false};
+  if(t.type==='pair'||(t.type==='corrective'&&t.key&&t.pair)){
+    if(t.type==='pair'){e.head='Key of '+t.key+' · '+t.pair;e.pairName=t.key+' '+t.pair;e.level=t.level||2;e.maint=t.purpose==='maintenance';}
+    else {e.head='Corrective · Key '+t.key+' · '+t.pair;e.pairName=t.key+' '+t.pair;e.level=t.level||2;}
+    outcome=crUpdatePair(t,grade,n,hand,ts,day);e.qualified=outcome.credit;e.qualifiedDay=outcome.qualifiedDay||false;e.retentionPassed=outcome.retention||false;e.retentionRestMs=t.purpose==='retention'&&t.testStartedAt?crPair(t.key,t.pair).retentionHistory.slice(-1)[0]?.restMs:undefined;e.decision=outcome.decision;
+    if(outcome.retention)e.advancedTo='stable @ '+t.bpm;
+  }else if(t.type==='engine'){
+    var ed=state.engines[t.key][t.engine],en=ENGINES[t.engine-1];e.head='Key of '+t.key+' · Eng '+t.engine+' '+en.name;
+    // Preserve engine-specific achievement logic; guided maintenance holds tempo, no automatic +2 during pilot.
+    if(t.seconds>=120&&grade.qualifies){ed.curStreak=ed.curBpm===t.bpm?Math.min(UNLOCK_STREAK,ed.curStreak+1):1;ed.curBpm=t.bpm;if(ed.curStreak>=UNLOCK_STREAK&&t.bpm>ed.bestPassed){ed.bestPassed=t.bpm;e.advancedTo='cleared @ '+t.bpm;}}
+    else if(!grade.qualifies){ed.curStreak=0;ed.curBpm=t.bpm;}
+  }else if(t.type==='warmup'){e.head=t.drill==='barre'?SQ_NAME:WARMUPS[t.drill].name;}
+  else if(t.type==='song'){
+    e.head='Song · '+t.title;e.songId=t.songId;e.mark=grade.legacy;e.timedPractice=true;
+    // Timed practice blocks are not automatically counted as whole song runs.
+    if(draft.fullRun&&t.songId){var s=state.songs.find(function(x){return x.id===t.songId;});if(s){if(s.countDay!==crDateKey(new Date(ts))){s.countDay=crDateKey(new Date(ts));s.todayCount=0;}s.todayCount=(s.todayCount||0)+1;s.totalCount=(s.totalCount||0)+1;e.fullRun=true;}}
+  }
+  e.meta=(t.bpm?t.bpm+' BPM · ':'')+(t.level?'L'+t.level+' · ':'')+(t.ungraded?'completed':labelOf(grade.legacy)+' · '+(n==null?'count unknown':n+' mistakes')+' · '+hand)+(outcome.decision?' · '+outcome.decision:'')+(t.substitution?' · '+t.substitution:'');
+  if(!t.ungraded)e.range=n==null?'lost':String(n);
+  crRecord(e,ts);return {entry:e,outcome:outcome};
+}
+function crTimerFlags(a){timers.coach={total:a?a.task.seconds:0,left:a?Math.ceil(a.remainingMs/1000):0,run:!!(a&&(a.status==='running'||a.status==='countin')),completed:!!(a&&a.status==='finished'),elapsed:a?Math.max(0,a.task.seconds-Math.ceil(a.remainingMs/1000)):0,noMetro:!a||!!a.task.noMetro,iv:null};}
+function crPersist(){save();coachPersistAt=Date.now();}
+function crSetMetroLock(){var a=crActive(),lock=!!a;['metroInput','bpmDown','bpmUp','metroPlay'].forEach(function(id){var el=document.getElementById(id);if(el)el.disabled=lock;});}
+function crBegin(){
+  crPrepare();var a=crActive(),pending=pendingUnloggedTimerId();
+  if(pending&&pending!=='coach'){flashMustLogReminder(pending);return;}
+  if(runningTimerId()&&runningTimerId()!=='coach'){flashToast('One timer at a time','Pause your other timer first.');return;}
+  if(a&&a.status==='finished'){crRenderToday();return;}
+  if(a&&a.day!==crISO()){flashToast('New practice day','Discard the unfinished previous-day attempt before starting.');return;}
+  if(!a){var t=crCurrent();if(!t)return;if(crMode()==='rest'&&t.type!=='ear'&&t.type!=='theory')return;
+    if(t.purpose==='retention'&&!crRetReady(crPair(t.key,t.pair),Date.now())){crRenderToday();return;}
+    a=state.coach.active={id:'crs-'+Date.now()+'-'+Math.random().toString(36).slice(2,10),task:t,day:crISO(),remainingMs:t.seconds*1000,status:'paused',draft:null,createdAt:Date.now(),started:false};
+  }
+  if(a.status==='running'||a.status==='countin'){crPause();return;}
+  if(!a.started){a.started=true;}
+  if(!a.task.noMetro){setSig(a.task.sig||'4/4');setBpm(a.task.bpm);}
+  stopMetro();bpmManual=false;ensureCtx();
+  a.status='countin';coachCountLeft=a.task.noMetro?3:(a.task.sig==='6/8'?6:a.task.sig==='3/4'?3:4);a.countIntervalMs=a.task.noMetro?1000:60000/a.task.bpm;coachTickAt=performance.now();crTimerFlags(a);crPersist();crSetMetroLock();wakeAcquire();crRenderToday();
+  click(true);crDisplayClock();clearInterval(coachRunInterval);coachRunInterval=setInterval(crTick,100);
+}
+function crTick(){
+  var a=crActive();if(!a||['countin','running'].indexOf(a.status)<0){clearInterval(coachRunInterval);coachRunInterval=null;return;}
+  if(a.day!==crISO()){crPause('Midnight passed. Unfinished work is not a completed session.');return;}
+  var now=performance.now(),gap=now-coachTickAt;
+  if(gap>3500){crPause('App was inactive; timer paused.');return;}
+  if(a.status==='countin'){
+    if(gap>=a.countIntervalMs){coachTickAt=now;coachCountLeft--;if(coachCountLeft<=0){a.status='running';coachTickAt=performance.now();if(!a.task.testStartedAt){a.task.testStartedAt=Date.now();if(a.task.pair&&a.task.key&&['pair','corrective'].includes(a.task.type)){var pc=crPair(a.task.key,a.task.pair);a.task.priorTargetedAt=pc.lastTargetedAt||0;pc.lastTargetedAt=Date.now();}}if(!a.task.noMetro){var ci=countInOn;countInOn=false;startMetro();countInOn=ci;}crTimerFlags(a);crPersist();crRenderToday();}else click(false);crDisplayClock();}
+    return;
+  }
+  coachTickAt=now;a.remainingMs=Math.max(0,a.remainingMs-gap);if(timers.coach)timers.coach.left=Math.ceil(a.remainingMs/1000);crDisplayClock();
+  if(a.remainingMs<=0){crFinish();return;}
+  if(Date.now()-coachPersistAt>=5000)crPersist();
+}
+function crDisplayClock(){var a=crActive();if(!a)return;var el=document.getElementById('coachClock'),lab=document.getElementById('coachClockLabel'),phase=document.getElementById('coachPhase');if(el)el.textContent=a.status==='countin'?String(Math.max(1,coachCountLeft)):fmt(Math.ceil(a.remainingMs/1000));if(lab)lab.textContent=a.status==='countin'?'Get ready — count-in':a.status==='running'?'Playing time remaining':a.status==='paused'?'Paused · resume when ready':'Completed';
+  if(phase&&a.task.type==='corrective'){var passed=a.task.seconds-a.remainingMs/1000;phase.textContent=passed<60?'1 / 3 · Silent movement isolation':passed<120?'2 / 3 · One controlled downstroke per chord':'3 / 3 · L2 at a comfortable pulse';if(passed>=120&&!metroOn&&a.status==='running'){setSig('4/4');setBpm(a.task.bpm||40);var ci=countInOn;countInOn=false;startMetro();countInOn=ci;}}
+}
+function crPause(why){var a=crActive();if(!a||a.status==='finished')return false;clearInterval(coachRunInterval);coachRunInterval=null;stopMetro();if(a.status==='running'){if(a.task.type==='pair'||a.task.type==='engine')a.task.interrupted=true;if(a.task.pair&&a.task.key&&['pair','corrective'].includes(a.task.type)){var pc=crPair(a.task.key,a.task.pair);pc.lastTargetedAt=Math.max(pc.lastTargetedAt||0,Date.now());}}a.status='paused';crTimerFlags(a);crPersist();crSetMetroLock();wakeReleaseIfIdle();crRenderToday();if(why)flashToast('Timer paused',why);return true;}
+function crFinish(){var a=crActive();if(!a||a.status!=='running')return;clearInterval(coachRunInterval);coachRunInterval=null;stopMetro();a.status='finished';a.remainingMs=0;a.finishedAt=Date.now();crTimerFlags(a);crPersist();crSetMetroLock();wakeReleaseIfIdle();try{if(navigator.vibrate)navigator.vibrate([180,100,180]);click(true);}catch(e){}crRenderToday();}
+function crDiscard(){var a=crActive();if(!a||a.status==='finished')return;if(!window.confirm('Discard this unfinished attempt? It does not count as completed practice.'))return;crPause();state.coach.active=null;delete timers.coach;coachDraft=null;crPersist();crSetMetroLock();crRenderAll();}
+function crValidateResult(t,d){if(t.ungraded)return '';if(!d.lost&&(!Number.isInteger(d.count)||d.count<0||d.count>10000))return 'Enter the exact mistake count, including zero, or select Lost count.';if(!['relaxed','tense','pain'].includes(d.hand))return 'Select your hand condition.';if((d.lost||d.count>0)&&(!d.cause||d.cause==='none'))return 'Select the main difficulty.';return '';}
+function crSaveResult(){var a=crActive();if(!a||a.status!=='finished')return;var d=a.task.ungraded?{note:(document.getElementById('cr-note')||{}).value||'',hand:'relaxed'}:crReadForm(document.getElementById('coachResult'));var err=crValidateResult(a.task,d);if(err){var el=document.getElementById('coachError');if(el)el.textContent=err;return;}
+  if(d.hand==='pain'){crPain(true,d);return;}
+  var old=crCopy(state);try{var r=crCommit(a.task,d,a.finishedAt,a.id);state.coach.active=null;delete timers.coach;coachDraft=null;crSafeSave();crSetMetroLock();crRenderAll();if(r.outcome)flashToast('Session saved',crEsc(r.outcome.decision));}catch(e){state=old;crTimerFlags(crActive());crRenderToday();flashToast('Session not saved','Storage or logging error. Export your backup before retrying. '+crEsc(e.message));}
+}
+function crSafeSave(){localStorage.setItem('gt4',JSON.stringify(state));}
+function crPain(skipConfirm,draft){
+  if(!skipConfirm&&!window.confirm('Stop physical practice for today? Recovery activities will replace the remaining routine.'))return;
+  var a=crActive(),attempted=0,old=crCopy(state);
+  if(a){attempted=Math.max(0,Math.round(a.task.seconds-a.remainingMs/1000));clearInterval(coachRunInterval);coachRunInterval=null;stopMetro();if(a.status==='finished'){var d=draft||{count:null,lost:true,cause:'unknown',hand:'pain'};d.hand='pain';crCommit(a.task,d,a.finishedAt,a.id);}}
+  else {var id=runningTimerId();if(id){coachLegacy.pauseTimer(id);var tm=timers[id];attempted=tm.elapsed||0;tm.completed=false;tm.left=tm.total;tm.elapsed=0;}}
+  // A pain stop may override a pending legacy timer; preserve its completed duration as a safety-stop record, not a pass.
+  var pend=pendingUnloggedTimerId();if(pend&&pend!=='coach'){var pt=timers[pend];crRecord({type:'pain',head:'Safety stop · '+timerHumanName(pend),meta:'Completed timer not graded due to pain',secs:0,attemptedSecs:pt.total||0},Date.now());pt.completed=false;pt.elapsed=0;pt.left=pt.total;coachLegacy.syncPending();}
+  state.coach.active=null;delete timers.coach;coachDraft=null;state.coach.painDay=crISO();state.dayMode={day:todayKey(),mode:'rest'};crRecord({type:'pain',head:'Pain stop',meta:'Stopped physical practice; recovery mode',secs:0,attemptedSecs:attempted},Date.now());
+  try{crSafeSave();}catch(e){state=old;if(crActive()){crActive().status='paused';crTimerFlags(crActive());}flashToast('Storage error','Pain stop applied to the screen, but backup storage failed. Stop playing and export.');}
+  crSetMetroLock();wakeReleaseIfIdle();crRenderAll();
+}
+function crSetMode(m){var a=crActive();if(state.coach.painDay===crISO()&&m!=='rest'){flashToast('Recovery day','Physical practice is locked for today after a pain stop.');return;}if(m===crMode())return;
+  if(a&&a.status==='finished'){flashToast('Save first','Log the finished session before changing your mode; use Pain / stop for a safety override.');return;}
+  if(a){if(!window.confirm('Change mode and discard the unfinished attempt? Completed work is preserved.'))return;crPause();state.coach.active=null;delete timers.coach;coachDraft=null;}
+  if(runningTimerId()){flashToast('Pause first','Stop the active extra timer before changing mode.');return;}
+  state.dayMode={day:todayKey(),mode:m};save();crSetMetroLock();crRenderAll();}
+/* ---------- Guided UI ---------- */
+var CR_FINGERINGS={G:[2,1,0,0,0,3],C:[null,3,2,0,1,0],D:[null,null,0,1,3,2],Em:[0,2,3,0,0,0],A:[null,0,2,1,3,0],E:[0,2,3,1,0,0],Dm:[null,null,0,2,3,1],Am:[null,0,2,3,1,0],F:[null,null,3,2,1,1],B7:[null,2,1,3,0,4]};
+function crChord(ch){
+  var frets=CHORDS[ch],fingers=CR_FINGERINGS[ch];if(!frets||!fingers)return '';
+  var svg='<svg viewBox="0 0 150 145" role="img" aria-label="'+crEsc(ch+' chord '+frets.split('').join(' '))+'"><text x="75" y="14" fill="var(--text)" text-anchor="middle" font-size="14" font-weight="700">'+crEsc(ch)+'</text>';
+  ['E','A','D','G','B','e'].forEach(function(str,i){var x=25+i*20;svg+='<text x="'+x+'" y="29" fill="var(--muted)" text-anchor="middle" font-size="9">'+str+'</text><path d="M'+x+' 46V130" stroke="var(--muted)" stroke-width="'+(i===0?1.7:1)+'"/>';var f=frets[i];if(f==='x')svg+='<text x="'+x+'" y="42" text-anchor="middle" fill="var(--red)" font-size="13">×</text>';if(f==='0')svg+='<circle cx="'+x+'" cy="38" r="3.5" stroke="var(--text)" fill="none"/>';});
+  for(var j=0;j<=4;j++)svg+='<path d="M25 '+(46+j*21)+'H125" stroke="var(--muted)" stroke-width="'+(j===0?3:1)+'"/>';
+  frets.split('').forEach(function(f,i){if(+f>0){var x=25+i*20,y=35.5+Number(f)*21;svg+='<circle cx="'+x+'" cy="'+y+'" r="8" fill="'+(fingers[i]===1?'var(--teal)':'#a9c4d8')+'"/><text x="'+x+'" y="'+(y+3.5)+'" font-size="10" text-anchor="middle" fill="#101518" font-weight="700">'+fingers[i]+'</text>';}});
+  return '<div class="coach-chord">'+svg+'</svg><span class="coach-small mono">'+crEsc(frets.split('').join(' '))+'</span></div>';
+}
+function crTaskSub(t){if(!t)return '';return (t.bpm?t.bpm+' BPM · ':'')+(t.level?'L'+t.level+' · ':'')+fmt(t.seconds)+(t.purpose==='retention'?' · Retention':t.purpose==='maintenance'?' · Maintenance':t.purpose==='consolidate'?' · Consolidation':'');}
+function crProgressSmall(c){var h='<div class="coach-pips" aria-label="Consolidation days and retention">';for(var i=0;i<3;i++)h+='<span class="'+(c.days.length>i?'on':'')+'">Day '+(i+1)+(c.days.length>i?' ✓':'')+'</span>';h+='<span class="'+(c.retentionDoneDay===crISO()&&c.stableStatus==='verified'?'on':c.retentionDue?'due':'')+'">Retention'+(c.retentionDue?' · due':'')+'</span></div>';return h;}
+function crBpmMetrics(c,best){return '<div class="coach-metrics"><div class="coach-metric"><span>Historical best</span><b style="color:var(--amber)">'+(best||'—')+'</b></div><div class="coach-metric"><span>Stable'+(c.stableStatus==='revalidate'?' · recheck':'')+'</span><b>'+((c.stable!=null)?c.stable:'—')+'</b></div><div class="coach-metric"><span>Working</span><b style="color:var(--teal)">'+c.working+'</b></div></div><div class="coach-small">Trial BPM: '+(c.pending&&c.pending.bpm>c.working?c.pending.bpm+' (next practice day)':c.stable!=null&&c.working>c.stable?c.working+' (not yet consolidated)':'—')+' · '+(c.stableStatus==='revalidate'?'Stable result needs revalidation':c.stable==null?'Stable BPM not yet verified':'Stable BPM is protected')+'</div>';}
+function crRenderTask(t,a){
+  var active=a&&a.status!=='finished',h='<div class="coach-card" id="coachPractice"><div class="coach-overline">'+crEsc(t.purpose==='retention'?'Retention test':(CRS_BLOCKS.find(function(b){return b[0]===t.block;})||['','Training'])[1])+'</div><h2 class="coach-title">'+crEsc(t.title)+'</h2><p class="coach-sub">'+crEsc(crTaskSub(t))+'</p>';
+  if(t.pair&&['pair','corrective'].includes(t.type)){
+    h+='<div class="coach-chords">'+t.pair.split('→').map(crChord).join('')+'</div>';
+    if(t.level===2&&t.type==='pair')h+='<div class="coach-pattern"><div class="coach-small">L2 · eighth-note downstrokes · change each beat</div><div class="coach-beats">'+['1','&','2','&','3','&','4','&'].map(function(b){return '<span>'+b+'<b>↓</b></span>';}).join('')+'</div></div>';
+    var c=crPair(t.key,t.pair);h+=crBpmMetrics(c,state.pairs[t.key][t.pair].bestPassed)+crProgressSmall(c);
+  }else if(t.type==='warmup'&&t.drill===8){h+='<div class="coach-chords" style="grid-template-columns:1fr">'+crChord('G')+'</div><div class="coach-pattern mono">6–5–4–3–2–1–2–3–4–5–6</div>';}
+  else if(t.type==='warmup'&&t.drill===9){h+='<div class="coach-pattern mono" style="font-size:13px;white-space:pre">e|0--3| B|0--3| G|0--2|<br>D|0--2| A|0--2| E|0--3|</div>';}
+  h+='<p class="coach-guide">'+crEsc(t.focus||'Complete the assigned activity at a comfortable pace.')+'</p>';
+  if(t.substitution)h+='<p class="coach-notice">'+crEsc(t.substitution)+'</p>';
+  if(t.type==='corrective'){h+='<div class="coach-notice" id="coachPhase">1 / 3 · Silent movement isolation</div><div class="coach-small">60 sec silent movements · 60 sec single controlled downstrokes · 60 sec L2 at a comfortable pulse.</div>';}
+  if(t.purpose==='consolidate')h+='<details class="coach-details"><summary>How to qualify</summary><p class="coach-small">Two full 3-minute sessions, 0–3 mistakes each, relaxed hand, same BPM and L2. Do not count the same failed change twice.</p></details>';
+  if(t.purpose==='retention')h+='<div class="coach-notice">This must be your first targeted attempt after at least 24 hours. If you pause or rehearse first, the test cannot qualify.</div>';
+  if(a&&a.status==='finished'){return h+crResultHTML(t,'coachResult',a.draft||coachDraft,false)+'</div>';}
+  h+='<div class="coach-timer" id="coachClock" role="timer">'+(a&&a.status==='countin'?Math.max(1,coachCountLeft):fmt(a?Math.ceil(a.remainingMs/1000):t.seconds))+'</div><p class="coach-timer-label" id="coachClockLabel">'+(a?a.status==='paused'?'Paused · resume when ready':a.status==='countin'?'Get ready — count-in':'Playing time remaining':'Assigned duration')+'</p>';
+  h+='<div class="coach-actions"><button type="button" class="coach-primary" id="coachStart" data-coach-start="1">'+(a&&(a.status==='countin'||a.status==='running')?'Pause':a?'Resume session':'Start next exercise')+'</button>'+(a&&a.status==='paused'?'<button class="coach-secondary" data-coach-discard="1">Discard attempt</button>':'')+'</div>';
+  return h+'</div>';
+}
+function crResultHTML(t,id,draft,extra){
+  var d=draft||{},n=d.count==null?'':String(d.count),lost=!!d.lost,hand=d.hand||'',cause=d.cause||'',kind=t.type;
+  if(t.ungraded){return '<div id="'+id+'" class="coach-form"><div class="coach-grade good"><strong>Activity completed</strong>Log the time. No BPM progression credit.</div><label class="coach-label" for="cr-note">Observation (optional)</label><textarea id="cr-note" maxlength="280" placeholder="What did you notice?">'+crEsc(d.note||'')+'</textarea><button class="coach-primary coach-full" data-coach-save="1" style="margin-top:12px">Save and continue</button><p class="coach-error" id="coachError"></p></div>';}
+  var h='<div class="coach-form" id="'+id+'" data-cr-kind="'+kind+'" data-cr-seconds="'+t.seconds+'"'+(extra?' data-cr-extra="'+crEsc(extra)+'"':'')+'><div class="coach-overline" style="margin-top:15px">Session completed · record your result</div><label class="coach-label" for="'+id+'-count">Exact mistakes</label><div class="coach-count"><button class="coach-secondary" type="button" data-cr-count="-1" aria-label="Subtract mistake">−</button><input id="'+id+'-count" class="cr-count" type="number" inputmode="numeric" min="0" max="10000" step="1" placeholder="Enter count" value="'+crEsc(n)+'"'+(lost?' disabled':'')+'><button class="coach-secondary" type="button" data-cr-count="1" aria-label="Add mistake">+</button></div><div class="coach-actions" style="margin-top:6px"><button type="button" class="coach-secondary" data-cr-count="zero">0 mistakes</button><label class="coach-check"><input type="checkbox" class="cr-lost"'+(lost?' checked':'')+'> Lost count</label></div>';
+  h+='<label class="coach-label" for="'+id+'-cause">Main difficulty</label><select id="'+id+'-cause" class="cr-cause">'+CRS_CAUSES.map(function(x){return '<option value="'+x[0]+'"'+(cause===x[0]?' selected':'')+'>'+crEsc(x[1])+'</option>';}).join('')+'</select><div class="coach-label">Hand condition</div><div class="coach-radio">'+[['relaxed','Relaxed'],['tense','Tense'],['pain','Pain']].map(function(x){return '<label><input type="radio" name="'+id+'-hand" value="'+x[0]+'"'+(hand===x[0]?' checked':'')+'>'+x[1]+'</label>';}).join('')+'</div>';
+  if(kind==='song')h+='<label class="coach-check"><input class="cr-fullrun" type="checkbox"'+(d.fullRun?' checked':'')+'> Completed a full uninterrupted song run (otherwise log timed section practice)</label>';
+  h+='<details class="coach-details"><summary>Optional coach note</summary><textarea class="cr-note" maxlength="280" placeholder="Timing, finger movement, fatigue…">'+crEsc(d.note||'')+'</textarea></details><div class="coach-grade" data-cr-grade aria-live="polite"><strong>Enter result</strong>Grade and credit are calculated automatically.</div>';
+  if(!extra)h+='<button class="coach-primary coach-full" data-coach-save="1" style="margin-top:12px">Save and continue</button><p class="coach-error" id="coachError"></p>';
+  return h+'</div>';
+}
+function crReadForm(form){if(!form)return {count:null,lost:false,cause:'',hand:'',note:''};var v=form.querySelector('.cr-count'),h=form.querySelector('input[type=radio]:checked'),l=form.querySelector('.cr-lost'),c=form.querySelector('.cr-cause'),n=form.querySelector('.cr-note'),f=form.querySelector('.cr-fullrun');return {count:v&&v.value.trim()!==''?Number(v.value):null,lost:!!(l&&l.checked),cause:c?c.value:'',hand:h?h.value:'',note:n?n.value.trim().slice(0,280):'',fullRun:!!(f&&f.checked)};}
+function crPreview(form,persist){
+  if(!form||!form.querySelector('[data-cr-grade]'))return;
+  var d=crReadForm(form),i=form.querySelector('.cr-count');i.disabled=d.lost;
+  if(d.lost&&!d.cause){form.querySelector('.cr-cause').value='unknown';d.cause='unknown';}
+  if(d.count===0&&!d.lost&&!d.cause){form.querySelector('.cr-cause').value='none';d.cause='none';}
+  var result=crGrade(d.count,d.hand,d.lost,+form.dataset.crSeconds,form.dataset.crKind),g=form.querySelector('[data-cr-grade]');
+  g.className='coach-grade '+(result.qualifies?'good':result.code==='unstable'||result.code==='pain'?'bad':result.code==='pending'?'':'warn');
+  var msg=result.code==='pending'?'Enter count and hand condition.':d.hand==='pain'?'Physical practice stops; recovery mode opens.':d.hand==='tense'?'No consolidation credit. Correct tension first.':result.qualifies?'Accuracy qualifies, subject to the exercise and retention rules.':result.code==='unknown'?'Unknown count never qualifies.':result.code==='unstable'?'Stop speed testing for this pair today.':'Hold BPM and diagnose.';
+  g.innerHTML='<strong>'+crEsc(result.label)+'</strong>'+crEsc(msg);
+  if(form.id==='coachResult'){coachDraft=d;var a=crActive();if(a&&a.status==='finished'){a.draft=d;if(persist)save();}}
+  else if(form.dataset.crExtra)coachExtraDraft[form.dataset.crExtra]=d;
+}
+function crRenderToday(){
+  var el=document.getElementById('today');if(!el)return;var a=crActive();
+  if(!crEnabled()){
+    coachLegacy.renderToday();var n=document.createElement('div');n.className='coach-notice';n.textContent='New consolidation pilot begins Friday, December 4. Import your latest backup if needed; today’s existing history is preserved.';el.prepend(n);return;
+  }
+  crPrepare();var g=crGuide(),p=crPlan(),mode=crMode(),tk=todayKey(),mins=Math.round(g.seconds/60),total=Math.round(g.total/60),t=a?a.task:crResolve(g.next),todaySec=crTimedSecs(tk);
+  var h='<div class="coach-shell"><div class="coach-hero"><div class="coach-row"><div><div class="coach-overline">Guided practice</div><h2 class="coach-title">'+crEsc(new Date().toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'}))+'</h2></div><div class="coach-sub">'+(p?'Coach plan':'Default schedule')+'</div></div><div class="coach-row"><span class="coach-small">Practice target</span><strong>'+mins+' / '+total+' min</strong></div><div class="coach-meter"><span style="width:'+Math.min(100,total?mins/total*100:0)+'%"></span></div><div class="coach-row coach-small"><span>'+g.done.length+' / '+g.roster.length+' exercises</span><span>'+Math.round(todaySec/60)+' min timed today</span></div><div class="coach-row" style="margin-top:14px"><span class="coach-small">365-day streak goal</span><strong style="color:var(--amber)">'+Math.min(365,state.streak||0)+' / 365</strong></div><div class="coach-meter gold"><span style="width:'+Math.min(100,(state.streak||0)/365*100)+'%"></span></div><div class="coach-small">'+(todaySec>=600?'Streak day counted ✓':Math.ceil(Math.max(0,600-todaySec)/60)+' timed minutes to count today')+'</div></div>';
+  h+='<div class="coach-modes">'+[['normal','Normal'],['short','Tired day'],['rest','Recovery']].map(function(m){return '<button data-coach-mode="'+m[0]+'" aria-pressed="'+(mode===m[0])+'"'+(state.coach.painDay===crISO()&&m[0]!=='rest'?' disabled':'')+'>'+m[1]+'</button>';}).join('')+'</div><button class="coach-danger coach-full" data-coach-pain="1">Pain / stop physical practice</button>';
+  if(state.coach.painDay===crISO())h+='<div class="coach-notice danger">Physical training is locked for today. Recovery activities are optional if you need complete rest.</div>';
+  if(!p)h+='<div class="coach-notice warn">No dated coach plan active. The fallback routine preserves your progress. Import a fresh weekly plan when available.</div>';
+  else if(p.note)h+='<details class="coach-details"><summary>Coach’s notes · '+crEsc(p.weekOf)+' to '+crEsc(p.until)+'</summary><p class="coach-small">'+crEsc(p.note)+'</p></details>';
+  var legacyPending=pendingUnloggedTimerId();
+  if(legacyPending&&legacyPending!=='coach')h+='<div class="coach-notice warn">A finished session from the previous interface is waiting. Open its original Skills or Warm-up card and log it first.</div>';
+  if(a&&a.day!==crISO()&&a.status!=='finished')h+='<div class="coach-notice warn">This unfinished attempt belongs to '+crEsc(a.day)+'. Discard it before starting today’s plan.</div><button class="coach-secondary coach-full" data-coach-discard="1">Discard previous-day attempt</button>';
+  else if(t)h+=crRenderTask(t,a);
+  else h+='<div class="coach-card"><div class="coach-overline">Daily plan complete</div><h2 class="coach-title">Training complete ✓</h2><p class="coach-guide">'+(mode==='rest'?'Recovery is complete. Physical extras remain locked.':'Your required work is done. Optional extra practice is open, but does not add consolidation credit.')+'</p><button class="coach-secondary coach-full" data-coach-export="1">Export practice backup</button></div>';
+  h+='<div class="coach-section"><div class="coach-row"><strong>Training sequence</strong><span class="coach-small">Complete, not pass, to unlock next</span></div>';
+  CRS_BLOCKS.forEach(function(b){var ts=g.roster.filter(function(x){return x.block===b[0];});if(!ts.length)return;var done=ts.filter(crDone).length,blockSec=ts.reduce(function(n,x){return n+x.seconds;},0),stateCls=done===ts.length?'complete':g.next&&g.next.block===b[0]?'current':'locked';h+='<div class="coach-block '+stateCls+'"><span class="status">'+(stateCls==='complete'?'✓':stateCls==='current'?'●':'○')+'</span><div><b>'+crEsc(b[1])+'</b><br><small>'+done+'/'+ts.length+' completed</small></div><span>'+Math.round(blockSec/60)+'m</span></div>';});
+  h+='<div class="coach-small" style="margin-top:8px">'+(g.complete&&mode!=='rest'?'Free practice unlocked':'Free practice locked until the assigned routine is complete')+'</div></div></div>';
+  el.innerHTML=h;document.getElementById('todayDetails').open=true;document.body.classList.toggle('coach-active',!!a&&a.status!=='finished');
+  var nb=document.getElementById('nextBar');nb.innerHTML='';
+  var form=document.getElementById('coachResult');if(form&&!t.ungraded)crPreview(form,false);crSetMetroLock();if(a)crDisplayClock();
+}
+function crSkillProgress(k,p){var c=crPair(k,p),pd=state.pairs[k][p],now=Date.now();var recent=state.log.filter(function(e){return e.type==='pair'&&e.pairName===k+' '+p&&e.coachSessionId&&e.ts>=now-14*CRS_DAY_MS&&e.mistakes!=null;});
+  var q=recent.filter(function(e){return e.grade==='clean'||e.grade==='mostly';}).filter(function(e){return e.hand==='relaxed';}).length,avg=recent.length?Math.round(recent.reduce(function(n,e){return n+e.mistakes;},0)/recent.length*10)/10:null;
+  var h='<div class="coach-progress-card"><strong>'+crEsc(k+' · '+p)+'</strong>'+crBpmMetrics(c,pd.bestPassed)+crProgressSmall(c)+'<p class="coach-small">'+crEsc(c.lastDecision||'Awaiting first test')+'</p>';
+  if(c.retentionDue)h+='<p class="coach-small">Retention eligible '+crEsc(new Date(c.lastTargetedAt+CRS_DAY_MS).toLocaleString())+'</p>';
+  if(recent.length){var xs=recent.slice(0,10).reverse();h+='<div class="coach-small" style="margin-top:10px">Last '+xs.length+' exact mistake counts · 14-day clean/mostly '+Math.round(q/recent.length*100)+'% · average '+avg+'</div><div class="coach-trend">'+xs.map(function(e){return '<span class="'+(e.mistakes>3||e.hand!=='relaxed'?'bad':'')+'" style="height:'+Math.min(100,Math.max(7,e.mistakes*9))+'%" title="'+crEsc(e.mistakes+' mistakes at '+e.bpmVal+' BPM')+'"></span>';}).join('')+'</div><div class="coach-small mono">'+xs.map(function(e){return e.mistakes;}).join(' · ')+'</div>';}
+  var all=state.log.filter(function(e){return e.type==='pair'&&e.pairName===k+' '+p&&e.coachSessionId&&e.coachPurpose==='consolidate'&&e.bpmVal===c.working;});var dates=Array.from(new Set(all.map(function(e){return e.dayKey;})));
+  if(dates.length>=3&&c.days.length===0)h+='<p class="coach-notice warn">Three practice days without qualification: inspect technique and workload.</p>';
+  if(dates.length>=7){var first=all.filter(function(e){return e.dayKey===dates[dates.length-1]&&e.mistakes!=null;}),last=all.filter(function(e){return e.dayKey===dates[0]&&e.mistakes!=null;});var av=function(a){return a.length?a.reduce(function(s,e){return s+e.mistakes;},0)/a.length:null;};var f=av(first),l=av(last);if(f!=null&&l!=null&&l>=f)h+='<p class="coach-notice warn">'+(dates.length>=14?'14+ practice days: redesign exercise with coach.':'7+ practice days without lower mistake average: coach review.')+'</p>';}
+  return h+'</div>';
+}
+function crRenderWeek(){coachLegacy.renderWeek();if(!crEnabled())return;var b=document.getElementById('weekBody'),old=b.innerHTML,now=Date.now(),r=state.log.filter(function(e){return e.coachSessionId&&e.ts>=now-14*CRS_DAY_MS&&e.type==='pair';});var measured=r.filter(function(e){return e.mistakes!=null;}),ret=r.filter(function(e){return e.coachPurpose==='retention';}),minutes=Math.round(state.log.filter(function(e){return e.coachSessionId&&e.ts>=now-14*CRS_DAY_MS;}).reduce(function(n,e){return n+e.secs;},0)/60);
+  var h='<div class="coach-section"><div class="coach-overline">Last 14 days · new protocol only</div><div class="coach-metrics"><div class="coach-metric"><span>Timed minutes</span><b>'+minutes+'</b></div><div class="coach-metric"><span>Exact switch logs</span><b>'+measured.length+'</b></div><div class="coach-metric"><span>Retention</span><b>'+ret.filter(function(e){return e.retentionPassed;}).length+'/'+ret.length+'</b></div></div><p class="coach-small">Legacy self-reported marks remain in the history but do not count as new exact measurements.</p></div><h3 style="margin-top:16px">BPM consolidation</h3>';
+  ['A','G','D','C','E'].forEach(function(k){var pairs=Object.keys(state.pairs[k]);if(k==='A'||pairs.some(function(p){return state.pairs[k][p].bestPassed>0||crPair(k,p).cycleStart;}))pairs.forEach(function(p){h+=crSkillProgress(k,p);});});
+  b.innerHTML=h+'<details class="coach-details"><summary>Legacy progress and weekly session counts</summary>'+old+'</details>';
+}
+function crRenderLocks(){
+  if(!crEnabled()){coachLegacy.renderLocks();return;}var g=crGuide(),rest=crMode()==='rest',free=g.complete&&!rest&&!crActive();
+  ['keysLock','songsLock'].forEach(function(id){var el=document.getElementById(id);if(el){el.className='lockbanner'+(free?' open':'');el.textContent=rest?'Recovery: physical extras are locked.':free?'Optional extra practice is open. No extra CRS promotion credit.':'Guided practice is in Today. Extra sessions unlock after the assigned routine.';}});
+  ['freeMin','freeNote','freeLog'].forEach(function(id){var e=document.getElementById(id);if(e)e.disabled=!free;});var fl=document.getElementById('freeLockNote');if(fl)fl.textContent=free?'Self-reported extra minutes; no streak or consolidation credit.':'Extra practice is locked.';
+}
+function crRenderWarmup(){if(crEnabled()&&(!crGuide().complete||crMode()==='rest')){document.getElementById('warmup').innerHTML='<div class="lockbanner">Follow the assigned warm-up in Today. Optional drills open after your plan is complete (not on recovery days).</div>';return;}coachLegacy.renderWarmup();}
+function crExtraFormFor(t,key){return crResultHTML(t,'extra-'+key.replace(/[^a-zA-Z0-9]/g,'-'),coachExtraDraft[key],key);}
+function crRenderKeys(){
+  coachLegacy.renderKeys();if(!crEnabled())return;
+  var root=document.getElementById('keys');
+  root.querySelectorAll('[data-chord]').forEach(function(el){var c=el.dataset.chord.split('|')[1];if(c==='A'){el.title='Your A fingering: middle D2, index G2, ring B2';var f=el.querySelector('.fr');if(f)f.innerHTML='x02220 <span style="display:block;font-size:10px;color:var(--teal)">2–1–3</span>';}});
+  root.querySelectorAll('[data-pairtoggle]').forEach(function(el){var parts=el.dataset.pairtoggle.split('|'),k=parts[0],p=parts[1],c=crPair(k,p),pd=state.pairs[k][p],tag=el.querySelector('.pairitem-bpm'),pips=el.querySelector('.streak-pips');if(pips)pips.hidden=true;if(tag)tag.textContent='best '+(pd.bestPassed||'—')+' · '+c.working+' working';});
+  root.querySelectorAll('.pairitem.open').forEach(function(el){var head=el.querySelector('[data-pairtoggle]');if(!head)return;var parts=head.dataset.pairtoggle.split('|'),k=parts[0],p=parts[1],c=crPair(k,p),pd=state.pairs[k][p],body=el.querySelector('.pairitem-body'),tid='sw-'+k+'-'+slugOf(p);if(!body)return;
+    var instr=body.querySelector('.pair-instr');if(instr)instr.innerHTML='L2 progression now uses 3+1 day consolidation and retention. The guided plan is in Today. This card is optional extra practice.';
+    var sn=body.querySelector('.streak-now');if(sn)sn.innerHTML=crBpmMetrics(c,pd.bestPassed)+crProgressSmall(c);
+    var note=body.querySelector('.minnote');if(note)note.textContent='Extra sessions are logged with exact counts, but do not award CRS credit or unlock a new chord gate.';
+    if(instr){var cs=document.createElement('div');cs.className='coach-chords';cs.innerHTML=p.split('→').map(crChord).join('');instr.after(cs);}
+    var old=body.querySelector('[data-pmark]');if(old){var group=old.closest('.honest')||old.parentElement;var form=document.createElement('div');form.innerHTML=crExtraFormFor({type:'pair',seconds:timers[tid].total},tid);group.replaceWith(form.firstElementChild);}
+    var saveBtn=body.querySelector('[data-psave]');if(saveBtn){saveBtn.disabled=!timers[tid].completed;saveBtn.textContent='Log exact result';}
+  });
+  root.querySelectorAll('.eng.open').forEach(function(el){var head=el.querySelector('[data-engtoggle]');if(!head)return;var p=head.dataset.engtoggle.split('|'),tid='eng-'+p[0]+'-'+p[1],old=el.querySelector('[data-emark]');if(old&&timers[tid]){var group=old.closest('.honest')||old.parentElement,form=document.createElement('div');form.innerHTML=crExtraFormFor({type:'engine',seconds:timers[tid].total},tid);group.replaceWith(form.firstElementChild);}var sb=el.querySelector('[data-esave]');if(sb)sb.disabled=!timers[tid].completed;});
+  root.querySelectorAll('[data-cr-extra]').forEach(function(f){crPreview(f,false);});
+}
+function crRenderAll(){renderStreak();crRenderToday();crRenderLocks();crRenderWarmup();crRenderKeys();renderSongs();renderLog();crRenderWeek();crRenderPlanBox();refreshStartButtons();}
+function crNav(target){var ids=target==='skills'?['warmupDetails','keysDetails']:target==='more'?['planDetails','historyDetails']:target==='songs'?['songsDetails']:target==='progress'?['progressDetails']:['todayDetails'];if(crActive()&&target!=='today'){flashToast('Save first','Save or discard the active exercise before leaving Today.');return;}
+  ['warmupDetails','keysDetails','songsDetails','progressDetails','historyDetails','planDetails'].forEach(function(id){var el=document.getElementById(id);if(el)el.open=ids.includes(id);});var el=document.getElementById(ids[0]);if(el){el.open=true;el.scrollIntoView({behavior:'smooth',block:'start'});}document.querySelectorAll('[data-coach-nav]').forEach(function(x){x.classList.toggle('active',x.dataset.coachNav===target);});}
+function crInstallNav(){if(document.getElementById('coachNav'))return;var nav=document.createElement('nav');nav.id='coachNav';nav.className='coach-nav';nav.setAttribute('aria-label','Application navigation');var paths=[['today','Today','M3 10 12 3l9 7v11h-6v-7H9v7H3Z'],['skills','Skills','M5 20 19 4m-3 0 4 4M4 15c-2 2-1 5 1 6s5 0 6-2l2-4-4-4Z'],['songs','Songs','M9 18V5l11-2v13M9 18a3 2 0 1 1-6 0 3 2 0 0 1 6 0Zm11-2a3 2 0 1 1-6 0 3 2 0 0 1 6 0Z'],['progress','Progress','M4 20V4m0 16h17M8 16l4-6 4 3 5-7'],['more','More','M4 6h16M4 12h16M4 18h16']];nav.innerHTML=paths.map(function(x,i){return '<button class="'+(i===0?'active':'')+'" data-coach-nav="'+x[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+x[2]+'"/></svg>'+x[1]+'</button>';}).join('');document.body.append(nav);}
+/* ---------- Plan validation, migration and compatibility ---------- */
+function crValidatePlan(o){
+  if(!o||o.v!==2||typeof o.id!=='string'||!/^[a-zA-Z0-9_-]{1,80}$/.test(o.id))throw Error('Plan v2 requires a unique id.');
+  if(!crValidDate(o.weekOf)||!crValidDate(o.until)||o.until<o.weekOf||crDateOfISO(o.until)-crDateOfISO(o.weekOf)>30*CRS_DAY_MS)throw Error('Invalid plan start/end dates (maximum 31 days).');
+  if(!o.days||typeof o.days!=='object'||Array.isArray(o.days))throw Error('Plan needs dated days.');
+  var out={v:2,id:o.id,weekOf:o.weekOf,until:o.until,note:String(o.note||'').slice(0,1200),baseline:{},days:{}};
+  if(o.baseline&&typeof o.baseline==='object')Object.keys(o.baseline).forEach(function(key){var normalized=key.replace(/->/g,'→'),v=o.baseline[key];if(!crIsPairKey(normalized)||!Number.isInteger(v)||v<30||v>250)throw Error('Invalid baseline '+key);out.baseline[normalized]=v;});
+  for(var date=crDateOfISO(o.weekOf);crISO(date)<=o.until;date.setDate(date.getDate()+1)){
+    var day=crISO(date),d=o.days[day];if(!d)throw Error('Missing dated schedule '+day);var modes={};
+    ['normal','short','rest'].forEach(function(m){var list=d[m];if(!Array.isArray(list)||!list.length||list.length>100)throw Error(day+' '+m+' needs an ordered list.');var ids=new Set(),prev=-1,total=0;
+      modes[m]=list.map(function(x){
+        if(!x||typeof x.id!=='string'||!/^[\w-]{1,80}$/.test(x.id)||ids.has(x.id))throw Error(day+' '+m+': invalid or duplicate task id.');ids.add(x.id);
+        var rank=CRS_BLOCKS.findIndex(function(b){return b[0]===x.block;});if(rank<0||rank<prev)throw Error(day+' '+m+': invalid block order.');prev=rank;
+        if(!Number.isInteger(x.seconds)||x.seconds<60||x.seconds>1800)throw Error('Task duration must be 60–1800 seconds.');total+=x.seconds;
+        if(m==='rest'&&['ear','theory'].indexOf(x.type)<0)throw Error('Recovery mode cannot require physical guitar practice.');
+        var t={id:x.id,block:x.block,type:x.type,seconds:x.seconds};
+        if(x.type==='warmup'){if(x.drill!=='barre'&&(!Number.isInteger(x.drill)||!WARMUPS[x.drill]))throw Error('Unknown warm-up drill.');t.drill=x.drill;}
+        else if(x.type==='pair'){var pair=String(x.pair||'').replace(/->/g,'→');if(!crIsPairKey(x.key+'|'+pair))throw Error('Unknown chord pair.');if(![1,2,3,4].includes(x.level))throw Error('Specify pattern level 1–4.');if(!['consolidate','maintenance'].includes(x.purpose))throw Error('Pair purpose must be consolidate or maintenance.');if(x.purpose==='consolidate'&&(x.level!==2||x.seconds!==180))throw Error('CRS tests require L2 and 180 seconds.');t.key=x.key;t.pair=pair;t.level=x.level;t.purpose=x.purpose;}
+        else if(x.type==='engine'){if(!state.engines[x.key]||!Number.isInteger(x.engine)||!ENGINES[x.engine-1])throw Error('Unknown engine.');if(x.seconds<120)throw Error('Engine task must be at least 120 seconds.');t.key=x.key;t.engine=x.engine;}
+        else if(x.type==='corrective'){if(x.seconds!==180||![1,2].includes(x.slot))throw Error('Corrective drill must be 3 minutes with slot 1 or 2.');t.slot=x.slot;}
+        else if(x.type==='song'){if(typeof x.song!=='string'||!x.song.trim())throw Error('Song name required.');t.song=x.song.slice(0,120);}
+        else if(['ear','theory','chord-drill'].includes(x.type)){if(typeof x.title!=='string'||!x.title.trim()||typeof x.focus!=='string'||!x.focus.trim())throw Error('Listening/theory task needs title and instructions.');t.title=x.title.slice(0,120);}
+        else throw Error('Unsupported task '+x.type);
+        if(x.focus)t.focus=String(x.focus).slice(0,1500);
+        if(x.bpm!=null&&['warmup','engine'].includes(x.type)){if(!Number.isInteger(x.bpm)||x.bpm<30||x.bpm>250)throw Error('BPM must be 30–250.');t.bpm=x.bpm;}
+        return t;
+      });
+      var target=m==='normal'?4200:m==='short'?1800:600;if(total!==target)throw Error(day+' '+m+' must total '+target/60+' minutes (received '+total/60+').');
+      // The same pair cannot have more than two scheduled consolidation tests per day.
+      var counts={};modes[m].forEach(function(t){if(t.type==='pair'&&t.purpose==='consolidate'){var k=t.key+'|'+t.pair;counts[k]=(counts[k]||0)+1;if(counts[k]>2)throw Error('At most two qualifying tests per pair per day.');}});
+    });out.days[day]=modes;
+  }
+  return out;
+}
+function crConvertLegacy(p){
+  var s=crDateOfISO(p.weekOf),end=new Date(s.getTime());end.setDate(end.getDate()+6);var out={v:2,id:'legacy-'+p.weekOf,weekOf:p.weekOf,until:crISO(end),note:'Converted legacy plan: '+(p.note||'')+' · CRS controls switch BPM; maintenance uses the new time budget.',baseline:{},days:{}};
+  Object.keys(p.bpm||{}).forEach(function(key){if(crIsPairKey(key))out.baseline[key]=crClampBpm(p.bpm[key]);});
+  for(var i=0;i<7;i++){var d=new Date(s.getTime());d.setDate(d.getDate()+i);var day=crISO(d),dow=d.getDay(),modes=crFallback(day),k=dow===2||dow===4||dow===6?'D':'G';
+    Object.keys(modes).forEach(function(m){var ps=modes[m].filter(function(t){return t.block==='maintenance'&&t.type==='pair';});ps.forEach(function(t,j){if(p.switches&&p.switches[k]&&state.pairs[k][p.switches[k][j]])t.pair=p.switches[k][j];});modes[m].forEach(function(t){if(t.type==='engine'&&p.engines&&p.engines[k]&&p.engines[k].length){t.engine=p.engines[k][0];var b=p.bpm&&p.bpm[k+'|'+t.engine];if(b)t.bpm=crClampBpm(b);}if(t.type==='song'&&p.songs&&p.songs[dow]&&p.songs[dow].length)t.song=p.songs[dow][0];});});out.days[day]=modes;
+  }return crValidatePlan(out);
+}
+function crParsePlan(txt){try{var o=JSON.parse(String(txt).replace(/^\uFEFF/,''));if(o.v===1){var old=coachLegacy.parsePlan(txt);if(old.err)throw Error(old.err);return {plan:crConvertLegacy(old.plan),legacy:true};}return {plan:crValidatePlan(o)};}catch(e){return {err:e.message||'Invalid plan JSON'};}}
+function crApplyPlanText(txt){
+  if(crActive()||runningTimerId()||pendingUnloggedTimerId()){flashToast('Finish first','Save or discard your active practice before changing the plan.');return;}
+  var r=crParsePlan(txt);if(r.err){flashToast('Plan not applied',crEsc(r.err));return;}
+  var c=crEnsure(),p=r.plan,old=c.plan;
+  // Do not replace a dated schedule during a partially completed day.
+  if(p.weekOf<=crISO()&&p.until>=crISO()&&state.log.some(function(e){return e.dayKey===todayKey()&&e.coachTaskId;})&&(!old||old.id!==p.id||JSON.stringify(old)!==JSON.stringify(p))){flashToast('Plan not applied','Today already contains guided work. Apply a plan starting on a future date.');return;}
+  var snap=crCopy(state);try{if(old&&old.id!==p.id){c.planHistory=c.planHistory.filter(function(q){return q.id!==old.id;});c.planHistory.push(old);}c.plan=p;crSafeSave();document.getElementById('planText').value=JSON.stringify(p,null,2);crRenderAll();flashToast('Plan applied',r.legacy?'Legacy plan converted to the 70 / 30 / 10-minute CRS format.':'Dated coach plan saved. Existing progress is unchanged.');}catch(e){state=snap;flashToast('Plan not saved','Storage error. Export backup and retry.');}
+}
+function crRenderPlanBox(){
+  var el=document.getElementById('planStatus'),c=crEnsure(),p=c.plan,active=crPlan();if(!el)return;
+  if(active){el.className='lockbanner open';el.textContent='Active · '+active.weekOf+' to '+active.until+' · '+active.note+(p&&p.id!==active.id?' · Next plan '+p.weekOf:'');}
+  else {el.className='lockbanner';el.textContent=p?'Plan '+p.weekOf+' to '+p.until+' · '+(p.weekOf>crISO()?'upcoming':'expired — default routine in use'):'No dated plan; default routine in use.';}
+}
+function crNormalizeIncoming(data){
+  var incoming=data&&data.state?data.state:data;
+  if(!incoming||typeof incoming!=='object'||Array.isArray(incoming)||!incoming.pairs||!incoming.chords||!Array.isArray(incoming.log))throw Error('Not a valid Guitar Trainer backup.');
+  var s=crCopy(incoming);
+  if(!s.log.every(function(e){return e&&typeof e==='object'&&typeof e.type==='string'&&(!e.secs||(Number.isFinite(e.secs)&&e.secs>=0));}))throw Error('Invalid practice record.');
+  if(!s.pairs||typeof s.pairs!=='object'||!s.chords||typeof s.chords!=='object')throw Error('Missing skill data.');
+  if(s.coach&&(s.coach.version!==1||!s.coach.pairs||!Array.isArray(s.coach.unlockedKeys)))throw Error('Unsupported CRS state.');
+  if(!Number.isInteger(s.total)||s.total<0)s.total=s.log.length;
+  if(!Number.isInteger(s.streak)||s.streak<0)s.streak=0;
+  if(!s.engines||typeof s.engines!=='object')s.engines={};
+  if(!Array.isArray(s.songs))s.songs=[];
+  KEYS.forEach(function(k){if(!s.chords[k.id]||typeof s.chords[k.id]!=='object')s.chords[k.id]={};k.loop.forEach(function(c){if(typeof s.chords[k.id][c]!=='boolean')s.chords[k.id][c]=false;});if(!s.pairs[k.id]||typeof s.pairs[k.id]!=='object')s.pairs[k.id]={};pairsForKey(k).forEach(function(p){s.pairs[k.id][p]=migratePair(s.pairs[k.id][p]);});if(!s.engines[k.id]||typeof s.engines[k.id]!=='object')s.engines[k.id]={};ENGINES.forEach(function(e){s.engines[k.id][e.n]=migrateEng(s.engines[k.id][e.n]);});});
+  s.songs.forEach(function(sg){if(!sg||typeof sg.id!=='string'||typeof sg.name!=='string')throw Error('Invalid song data.');migrateSong(sg);});
+  if(s.coach){Object.keys(s.coach.pairs).forEach(function(key){var c=s.coach.pairs[key];if(!c||!Number.isFinite(c.working)||!Array.isArray(c.days)||!c.daily||!Array.isArray(c.failDays)||!Array.isArray(c.maintenanceFailDays)||!Array.isArray(c.retentionHistory)||!Array.isArray(c.stableHistory)||!Array.isArray(c.adjustments))throw Error('Invalid consolidation state for '+key);});}
+  return s;
+}
+function crRestore(){
+  var a=crActive();if(!a)return;
+  if(!a.task||!a.id||!Number.isFinite(a.remainingMs)||!['running','countin','paused','finished'].includes(a.status)||!crValidDate(a.day)){state.coach.active=null;save();return;}
+  if(state.log.some(function(e){return e.coachSessionId===a.id;})){state.coach.active=null;save();return;}
+  if(a.status==='running'){if(a.task.type==='pair'||a.task.type==='engine'){a.task.interrupted=true;}if(a.task.pair&&a.task.key&&['pair','corrective'].includes(a.task.type)){var c=crPair(a.task.key,a.task.pair);c.lastTargetedAt=Math.max(c.lastTargetedAt||0,Date.now());}a.status='paused';}
+  if(a.status==='countin')a.status='paused';
+  crTimerFlags(a);coachDraft=a.draft||null;save();
+}
+function crImportBackup(file){
+  if(crActive()||runningTimerId()||pendingUnloggedTimerId()){flashToast('Finish first','Save or discard the active session before importing.');return;}
+  var reader=new FileReader();reader.onload=function(){var old=state;try{var data=JSON.parse(String(reader.result).replace(/^\uFEFF/,'')),incoming=crNormalizeIncoming(data);if(!window.confirm('Replace the current state with this backup? Export your current backup first if needed. '+incoming.log.length+' log entries will be imported.'))return;
+    state=incoming;crEnsure();crSafeSave();
+    Object.keys(timers).forEach(function(id){clearInterval(timers[id].iv);delete timers[id];});localStorage.removeItem('gt4pending');coachDraft=null;coachExtraDraft={};lastUnlockState={};_warmSig='';openPair={};openEng={};openKey={};crRestore();crRenderAll();flashToast('Backup imported',incoming.log.length+' historical records restored.');
+  }catch(e){state=old;try{crSafeSave();}catch(err){}crRenderAll();flashToast('Import failed',crEsc(e.message||'Invalid file'));}};reader.onerror=function(){flashToast('Import failed','Could not read the file.');};reader.readAsText(file);
+}
+function crExtraSave(btn){
+  var isPair=btn.hasAttribute('data-psave'),parts=btn.getAttribute(isPair?'data-psave':'data-esave').split('|'),k=parts[0],p=isPair?parts[1]:null,n=isPair?null:Number(parts[1]),tid=isPair?'sw-'+k+'-'+slugOf(p):'eng-'+k+'-'+n,tm=timers[tid];if(!tm||!tm.completed)return;
+  var form=btn.closest(isPair?'.pairitem-body':'.eng-body').querySelector('[data-cr-extra]'),d=crReadForm(form),t={id:'extra-'+tid,block:'maintenance',type:isPair?'pair':'engine',key:k,pair:p,engine:n,seconds:tm.total,bpm:tm.bpmAtStop||metroBpm,level:isPair?pairLevel[k+'|'+p]||state.pairs[k][p].lastLevel||2:undefined,purpose:'extra',title:isPair?p:ENGINES[n-1].name};var err=crValidateResult(t,d);if(err){flashToast('Result incomplete',err);return;}
+  if(d.hand==='pain'){// Log the full completed attempt honestly, then safety stop.
+    var snap0=crCopy(state);try{crCommit(t,d,Date.now(),'extra-'+tid+'-'+Date.now(),{extra:true});tm.completed=false;tm.left=tm.total;tm.elapsed=0;crSafeSave();coachLegacy.syncPending();crPain(true);}catch(e){state=snap0;flashToast('Save error','Stop playing and export your backup.');}return;
+  }
+  var snap=crCopy(state);try{crCommit(t,d,Date.now(),'extra-'+tid+'-'+Date.now(),{extra:true});crSafeSave();tm.completed=false;tm.left=tm.total;tm.elapsed=0;tm.bpmAtStop=null;delete coachExtraDraft[tid];coachLegacy.syncPending();crRenderAll();flashToast('Extra session saved','No additional CRS qualification credit.');}catch(e){state=snap;flashToast('Save error','Could not save this extra session.');}
+}
+/* ---------- Hook into the existing app without deleting its historical tools ---------- */
+crEnsure();
+// Keep prior gate unlocks even if a later chord recheck is temporarily marked unclean.
+enginesUnlocked=function(k){return !!(state.coach&&state.coach.unlockedKeys&&state.coach.unlockedKeys.includes(k))||coachLegacy.enginesUnlocked(k);};
+var crOriginalDayStatus=coachLegacy.dayStatus;
+dayStatus=function(){var s=crOriginalDayStatus();if(!crEnabled())return s;var g=crGuide(),free=g.complete&&crMode()!=='rest'&&!crActive();s.complete=free;s.open123=free;s.sMet=free;s.aMet=free;s.mMet=free;return s;};
+lockReasonFor=function(id){if(!crEnabled())return coachLegacy.lockReasonFor(id);if(crMode()==='rest')return 'Recovery day: physical extra practice is locked.';if(crActive()||!crGuide().complete)return 'Complete the assigned exercise in Today before optional extras.';var p=parseTid(id);if(p){if(p.kind==='eng'&&!enginesUnlocked(p.k))return 'This rhythm engine gate is locked.';if(p.kind!=='eng'&&!chordsAllClean(p.k)&&!enginesUnlocked(p.k))return 'Confirm chord shapes first.';if(p.pn&&crPair(p.k,p.pn).retentionDue)return 'Retention pending: avoid targeted practice of this pair until the test.';}return null;};
+pairTarget=function(k,p){return crEnabled()?crPair(k,p).working:coachLegacy.pairTarget(k,p);};
+timerTarget=function(id){if(crEnabled()&&id.startsWith('sw-')){var p=parseTid(id);if(p&&p.pn)return {bpm:crPair(p.k,p.pn).working,why:'CRS working tempo — optional practice'};}return coachLegacy.timerTarget(id);};
+startTimerById=function(id){if(crEnabled()){var why=lockReasonFor(id);if(why&&!(timers[id]&&timers[id].run)){flashLockToast(why);return;}if(crActive()){flashToast('Guided session pending','Use the Today screen.');return;}var p=parseTid(id);if(p&&p.pn&&!(timers[id]&&timers[id].run)){crPair(p.k,p.pn).lastTargetedAt=Date.now();save();}}return coachLegacy.startTimerById(id);};
+pauseTimer=function(id,why){if(id==='coach')return crPause(why);var res=coachLegacy.pauseTimer(id,why);if(res&&crEnabled()){var p=parseTid(id);if(p&&p.pn){crPair(p.k,p.pn).lastTargetedAt=Date.now();save();}}return res;};
+bpmLocked=function(){return !!crActive()||!!pendingUnloggedTimerId()||coachLegacy.bpmLocked();};
+syncPending=function(){if(pendingUnloggedTimerId()==='coach'){try{localStorage.removeItem('gt4pending');}catch(e){}return;}return coachLegacy.syncPending();};
+timerHumanName=function(id){return id==='coach'&&crActive()?crActive().task.title:coachLegacy.timerHumanName(id);};
+renderToday=crRenderToday;renderLocks=crRenderLocks;renderWarmup=crRenderWarmup;renderKeys=crRenderKeys;renderWeek=crRenderWeek;renderPlanBox=crRenderPlanBox;parsePlan=crParsePlan;importBackup=crImportBackup;
+returnToToday=function(){if(crEnabled()){crRenderToday();return;}return coachLegacy.returnToToday();};
+TYPE_LABEL.ear='Ear training';TYPE_LABEL.theory='Theory';TYPE_LABEL.corrective='Correction';TYPE_LABEL['chord-drill']='Chord formation';
+// Navigation and plan file handlers. All progression actions are delegated from a single screen.
+document.getElementById('coachSettings').onclick=function(){crNav('more');};
+document.getElementById('planApply').onclick=function(){crApplyPlanText(document.getElementById('planText').value);};
+document.getElementById('planClear').onclick=function(){if(crActive()||runningTimerId()||pendingUnloggedTimerId()){flashToast('Finish first','Save the active session before clearing a plan.');return;}if(!window.confirm('Restore the default schedule? Your data and consolidation progress are preserved.'))return;var c=crEnsure();if(c.plan)c.planHistory.push(c.plan);c.plan=crCopy(CRS_PILOT);document.getElementById('planText').value='';save();crRenderAll();};
+document.getElementById('planLoad').onclick=function(){document.getElementById('planFile').click();};
+document.getElementById('planFile').onchange=function(){var f=this.files&&this.files[0];this.value='';if(!f)return;if(f.size>1000000){flashToast('Plan too large','Maximum file size is 1 MB.');return;}var r=new FileReader();r.onload=function(){crApplyPlanText(String(r.result||''));};r.onerror=function(){flashToast('Plan not loaded','Could not read file.');};r.readAsText(f);};
+document.getElementById('importFile').onchange=function(){var f=this.files&&this.files[0];if(f)crImportBackup(f);this.value='';};
+document.getElementById('clearLog').onclick=function(){flashToast('History protected','Export backups; destructive reset is disabled in this release.');};
+document.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-coach-nav')){e.preventDefault();crNav(b.dataset.coachNav);return;}
+  if(b.hasAttribute('data-coach-start')){e.preventDefault();crBegin();return;}
+  if(b.hasAttribute('data-coach-save')){e.preventDefault();crSaveResult();return;}
+  if(b.hasAttribute('data-coach-discard')){e.preventDefault();crDiscard();return;}
+  if(b.hasAttribute('data-coach-mode')){e.preventDefault();crSetMode(b.dataset.coachMode);return;}
+  if(b.hasAttribute('data-coach-pain')){e.preventDefault();crPain(false);return;}
+  if(b.hasAttribute('data-coach-export')){exportBackup();return;}
+  if(b.hasAttribute('data-cr-count')){var f=b.closest('.coach-form'),input=f&&f.querySelector('.cr-count');if(input&&!input.disabled){var val=b.dataset.crCount;input.value=val==='zero'?0:Math.max(0,Math.min(10000,(Number(input.value)||0)+Number(val)));crPreview(f,true);}return;}
+  if(!crEnabled())return;
+  if(b.hasAttribute('data-psave')||b.hasAttribute('data-esave')){e.preventDefault();e.stopImmediatePropagation();crExtraSave(b);return;}
+  if(b.hasAttribute('data-songplus')||b.id==='freeLog'||b.hasAttribute('data-songminus')){
+    if(!crGuide().complete||crMode()==='rest'||crActive()){e.preventDefault();e.stopImmediatePropagation();flashLockToast('Guided practice must be completed before optional extras.');return;}
+    if(b.hasAttribute('data-songminus')){var last=state.log.find(function(x){return x.type==='song'&&x.songId===b.dataset.songminus&&x.dayKey===todayKey();});if(last&&last.coachSessionId){e.preventDefault();e.stopImmediatePropagation();flashToast('Guided history protected','Timed guided song entries cannot be removed using the old run-counter undo.');}}
+  }
+},true);
+document.addEventListener('input',function(e){var f=e.target.closest('.coach-form');if(f&&f.querySelector('[data-cr-grade]'))crPreview(f,true);else if(e.target.id==='cr-note'&&crActive()&&crActive().status==='finished'){crActive().draft={note:e.target.value.slice(0,280)};save();}});
+document.addEventListener('change',function(e){var f=e.target.closest('.coach-form');if(f&&f.querySelector('[data-cr-grade]'))crPreview(f,true);});
+window.addEventListener('pagehide',function(){var a=crActive();if(a&&(a.status==='running'||a.status==='countin'))crPause();else if(a)save();});
+// On a new day refresh the guide rather than carrying yesterday's completed blocks forward.
+var crLastDay=crISO();setInterval(function(){if(crISO()!==crLastDay){crLastDay=crISO();if(crActive()&&crActive().status!=='finished')crPause('New day — incomplete sessions do not qualify.');crRenderAll();}},30000);
+crRestore();crInstallNav();coachUIReady=true;crRenderAll();save();
+
 </script>
 </body>
 </html>

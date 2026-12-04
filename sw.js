@@ -1,24 +1,17 @@
-/* Guitar Trainer service worker: caches the app shell so it opens offline.
-   Your practice data is NOT stored here. It stays in the browser's localStorage. */
-var CACHE = "guitar-trainer-v7";
-var SHELL = ["./guitar_trainer.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
-self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }));
-  self.skipWaiting();
-});
-self.addEventListener("activate", function (e) {
-  e.waitUntil(caches.keys().then(function (keys) {
-    return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
-  }));
-  self.clients.claim();
-});
-self.addEventListener("fetch", function (e) {
-  if (e.request.method !== "GET") return;
-  e.respondWith(
-    fetch(e.request).then(function (res) {
-      var copy = res.clone();
-      caches.open(CACHE).then(function (c) { c.put(e.request, copy); }).catch(function () {});
-      return res;
-    }).catch(function () { return caches.match(e.request).then(function (r) { return r || caches.match("./guitar_trainer.html"); }); })
-  );
+/* Guitar Trainer CRS v6: cache only its own app shell; never touch practice data. */
+const CACHE = 'guitar-trainer-v8-crs';
+const SHELL = ['guitar_trainer.html','manifest.webmanifest','icon-192.png','icon-512.png'].map(p=>new URL(p,self.registration.scope).href);
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('guitar-trainer-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{
+  if(e.request.method!=='GET')return;
+  const u=new URL(e.request.url), scope=new URL(self.registration.scope);
+  if(u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname))return;
+  const exact=SHELL.find(x=>new URL(x).pathname===u.pathname);
+  const nav=e.request.mode==='navigate'&&(u.pathname===scope.pathname||exact===SHELL[0]);
+  if(!exact&&!nav)return;
+  e.respondWith(fetch(e.request).then(async r=>{
+    if(r.ok){try{await caches.open(CACHE).then(c=>c.put(nav?SHELL[0]:exact,r.clone()));}catch(err){}}
+    return r;
+  }).catch(()=>caches.open(CACHE).then(c=>c.match(nav?SHELL[0]:exact)).then(r=>r||new Response('Offline — app shell unavailable',{status:503,headers:{'Content-Type':'text/plain'}}))));
 });
