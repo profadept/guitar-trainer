@@ -1,1 +1,1 @@
-My Guitar Trainer App V 7.3
+My Guitar Trainer App V 7.3.1
