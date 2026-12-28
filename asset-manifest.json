@@ -1,0 +1,85 @@
+{
+  "format": "gt-release-multi-asset-1",
+  "release": "8.1.0",
+  "deployable": true,
+  "entry": "guitar_trainer.html",
+  "assets": [
+    {
+      "path": "assets/bootstrap.3845fa0880eaa0e7dc8c9de2e1673a3b250a885e15936d5c9960bfc34ea99972.js",
+      "bytes": 580654,
+      "sha256": "3845fa0880eaa0e7dc8c9de2e1673a3b250a885e15936d5c9960bfc34ea99972",
+      "integrity": "sha256-OEX6CIDqoOfcjJ3i4Wc6OyUKiF4Vk21cmWC/w06pmXI=",
+      "contentType": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "assets/compact-practice.63d96e57b3de214ebffea8a766edb5953c6ab62712db63a5623776a310c7bd3b.css",
+      "bytes": 1428,
+      "sha256": "63d96e57b3de214ebffea8a766edb5953c6ab62712db63a5623776a310c7bd3b",
+      "integrity": "sha256-Y9luV7PeIU6//qinZu21lTxqticS22OlYjd2oxDHvTs=",
+      "contentType": "text/css; charset=utf-8"
+    },
+    {
+      "path": "assets/foundation.c22f0b40bd93f95d55a8454d0eaee065216245f6bd51bf8263b5fb01f746a189.css",
+      "bytes": 41054,
+      "sha256": "c22f0b40bd93f95d55a8454d0eaee065216245f6bd51bf8263b5fb01f746a189",
+      "integrity": "sha256-wi8LQL2T+V1VqEVNDq7gZSFiRfa9Ub+CY7X7AfdGoYk=",
+      "contentType": "text/css; charset=utf-8"
+    },
+    {
+      "path": "assets/guided-overrides.b81e71fbd45b0ac88feb6a3ed28bf8b09f36c8bcb649adc8dc62f6d08c7f7c4b.css",
+      "bytes": 8198,
+      "sha256": "b81e71fbd45b0ac88feb6a3ed28bf8b09f36c8bcb649adc8dc62f6d08c7f7c4b",
+      "integrity": "sha256-uB5x+9RbCsiP62o+0ov4sJ82yLy2Sa3I3GL20Ix/fEs=",
+      "contentType": "text/css; charset=utf-8"
+    },
+    {
+      "path": "assets/legacy-source.0a5c7a5de46005d1db6b22923026796a118b9749fd78f54385eb5741e7ec1354.txt",
+      "bytes": 207290,
+      "sha256": "0a5c7a5de46005d1db6b22923026796a118b9749fd78f54385eb5741e7ec1354",
+      "integrity": "sha256-Clx6XeRgBdHbayKSMCZ5ahGLl0n9ePVDhetXQefsE1Q=",
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "assets/stage-tools.b072817f4a5af7be20567a1cf12a833ec28624816edd2825a8c7a3f6510cdeb2.css",
+      "bytes": 259,
+      "sha256": "b072817f4a5af7be20567a1cf12a833ec28624816edd2825a8c7a3f6510cdeb2",
+      "integrity": "sha256-sHKBf0pa974gVnoc8SqDPsKGJIFu3SglqMej9lEM3rI=",
+      "contentType": "text/css; charset=utf-8"
+    },
+    {
+      "path": "guitar_trainer.html",
+      "bytes": 11861,
+      "sha256": "eb5e4a38a1d894e1f9d292a18e90b2edaf39b7072c81a199700357f7f40db762",
+      "integrity": "sha256-615KOKHYlOH50pKhjpCy7a85twcsgaGZcANX9/QNt2I=",
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "icon-192.png",
+      "bytes": 9062,
+      "sha256": "3dc48d93792e1a9bf991588c36c440db624af6a1a26f8f08ad3ad12581bfab70",
+      "integrity": "sha256-PcSNk3kuGpv5kViMNsRA22JK9qGib48IrTrRJYG/q3A=",
+      "contentType": "image/png"
+    },
+    {
+      "path": "icon-512.png",
+      "bytes": 18865,
+      "sha256": "15529108b9e8628ed77c4fd98577a211cd7654df18cbf41329c60fd4f111f2e4",
+      "integrity": "sha256-FVKRCLnoYo7XfE/ZhXeiEc12VN8Yy/QTKcYP1PER8uQ=",
+      "contentType": "image/png"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 610,
+      "sha256": "5dda7b233b8be7cb612a67e37fa90e26d942072cd398b88a45223883f6fa7bdb",
+      "integrity": "sha256-Xdp7IzuL58thKmfjf6kOJtlCByzTmLiKRSI4g/b6e9s=",
+      "contentType": "application/manifest+json"
+    },
+    {
+      "path": "recover.html",
+      "bytes": 4099,
+      "sha256": "c95cc2cead7db55c730f29a6d3e2cf8ed26b5eaaa2e8f82bbb8fbe48c1da994d",
+      "integrity": "sha256-yVzCzq19tVxzDymm0+LPjtJrXqqi6Pgru4++SMHamU0=",
+      "contentType": "text/html; charset=utf-8"
+    }
+  ]
+}
