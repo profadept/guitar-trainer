@@ -1,14 +1,14 @@
 {
   "format": "gt-release-multi-asset-1",
-  "release": "8.1.0",
+  "release": "8.2.0",
   "deployable": true,
   "entry": "guitar_trainer.html",
   "assets": [
     {
-      "path": "assets/bootstrap.3845fa0880eaa0e7dc8c9de2e1673a3b250a885e15936d5c9960bfc34ea99972.js",
-      "bytes": 580654,
-      "sha256": "3845fa0880eaa0e7dc8c9de2e1673a3b250a885e15936d5c9960bfc34ea99972",
-      "integrity": "sha256-OEX6CIDqoOfcjJ3i4Wc6OyUKiF4Vk21cmWC/w06pmXI=",
+      "path": "assets/bootstrap.8a8acdbb29ebcba866c7f646db17445e96bcd5cf9e6d9f027ab93e0f373be9ec.js",
+      "bytes": 875854,
+      "sha256": "8a8acdbb29ebcba866c7f646db17445e96bcd5cf9e6d9f027ab93e0f373be9ec",
+      "integrity": "sha256-iorNuynry6hmx/ZG2xdEXpa81c+ebZ8Cerk+Dzc76ew=",
       "contentType": "application/javascript; charset=utf-8"
     },
     {
@@ -49,8 +49,8 @@
     {
       "path": "guitar_trainer.html",
       "bytes": 11861,
-      "sha256": "eb5e4a38a1d894e1f9d292a18e90b2edaf39b7072c81a199700357f7f40db762",
-      "integrity": "sha256-615KOKHYlOH50pKhjpCy7a85twcsgaGZcANX9/QNt2I=",
+      "sha256": "86a3f63e9c3bad31ef5e55081a248b76887269b042dc130a217b7d31ca710a51",
+      "integrity": "sha256-hqP2Ppw7rTHvXlUIGiSLdohyabBC3BMKIXt9McpxClE=",
       "contentType": "text/html; charset=utf-8"
     },
     {
